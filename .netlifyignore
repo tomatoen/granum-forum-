@@ -1,5 +1,0 @@
-.agents/**
-.netlify/**
-.DS_Store
-*.zip
-vercel.json
