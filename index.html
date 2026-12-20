@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRANUM">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>GRANUM — Міжнародний форум науки та лідерства | СНТ УжУ</title>
+  <meta name="description" content="GRANUM — триденний міжнародний студентський науково-лідерський форум в Ужгороді (1–3 квітня 2027, СНТ УжУ). Різні зерна істин — одна спільна основа.">
+  <meta name="theme-color" content="#070E0B">
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="GRANUM • СНТ УжУ">
+  <meta property="og:title" content="GRANUM — Різні зерна істин, одна спільна основа">
+  <meta property="og:description" content="Триденний міжнародний студентський науково-лідерський форум в Ужгороді (СНТ УжУ, 1–3 квітня 2027): п’ять наукових секцій, Project Arena, Bograch Night та Гала-вечір «GRANUM».">
+  <meta property="og:image" content="https://granumforum.netlify.app/assets/og-granum.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GRANUM — Форум науки та лідерства | СНТ УжУ">
+  <meta name="twitter:description" content="Різні зерна істин — одна спільна основа. Де кожна дисципліна та культура — окреме зерно пізнання.">
+  <meta name="twitter:image" content="https://granumforum.netlify.app/assets/og-granum.png">
+  <!-- Google Fonts: Unbounded, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            granum: {
+              obsidian: '#070E0B',
+              surface: '#0E1915',
+              surfaceSoft: '#13221C',
+              emeraldNight: '#041610',
+              emeraldImperial: '#072C21',
+              emeraldScience: '#064E3B',
+              emeraldRich: '#0F5132',
+              emeraldTint: '#EAF3EE',
+              burgundyDark: '#2D0711',
+              burgundy: '#500E1E',
+              burgundyCivic: '#6B0F1A',
+              burgundyVivid: '#800020',
+              ruby: '#B91C47',
+              brass: '#C9A227',
+              brassLight: '#E5C158',
+              cream: '#FAF6F0',
+              sand: '#F2ECE1',
+              darkText: '#1A0B0F',
+              subtleText: '#574449',
+              border: '#DFD4C0',
+            }
+          },
+          fontFamily: {
+            display: ['Unbounded', 'Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            logo: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'granum': '0 20px 48px -18px rgba(0, 0, 0, 0.5)',
+            'brass-glow': '0 10px 28px -8px rgba(201, 162, 39, 0.4)',
+            'burgundy-glow': '0 16px 38px -12px rgba(107, 15, 26, 0.5)',
+            'emerald-glow': '0 16px 38px -12px rgba(6, 78, 59, 0.5)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/granum.css?v=20261220v16">
+</head>
+<body class="granum-editorial antialiased selection:bg-granum-burgundyCivic selection:text-white">
+
+  <!-- ================= JEWEL-LIKE GLOSSY POMEGRANATE SEED SYMBOLS (STATIC, RAZOR-SHARP) ================= -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <!-- Vivid Ruby Pomegranate Aril -->
+      <radialGradient id="arilRuby" cx="34%" cy="26%" r="72%">
+        <stop offset="0%" stop-color="#FF6B95"/>
+        <stop offset="32%" stop-color="#D91E4B"/>
+        <stop offset="76%" stop-color="#8C0D2C"/>
+        <stop offset="100%" stop-color="#4F0618"/>
+      </radialGradient>
+      <!-- Deep Garnet-Burgundy Aril -->
+      <radialGradient id="arilGarnet" cx="35%" cy="24%" r="74%">
+        <stop offset="0%" stop-color="#F04870"/>
+        <stop offset="36%" stop-color="#B0153A"/>
+        <stop offset="80%" stop-color="#6B0F1A"/>
+        <stop offset="100%" stop-color="#3A060E"/>
+      </radialGradient>
+      <!-- Warm Antique Brass-Gold Aril -->
+      <radialGradient id="arilGold" cx="34%" cy="24%" r="74%">
+        <stop offset="0%" stop-color="#FFF2BF"/>
+        <stop offset="36%" stop-color="#E5C158"/>
+        <stop offset="78%" stop-color="#C0941B"/>
+        <stop offset="100%" stop-color="#7A5A0A"/>
+      </radialGradient>
+      <!-- Luminous Emerald Aril -->
+      <radialGradient id="arilEmerald" cx="34%" cy="24%" r="74%">
+        <stop offset="0%" stop-color="#5EEAD4"/>
+        <stop offset="34%" stop-color="#128261"/>
+        <stop offset="78%" stop-color="#064E3B"/>
+        <stop offset="100%" stop-color="#03261C"/>
+      </radialGradient>
+
+      <!-- Sculpted Pomegranate Seed 1: Ruby -->
+      <symbol id="seed-ruby" viewBox="0 0 36 44">
+        <path d="M18 2 C25 5, 33 14, 32 25 C31 34, 24 42, 16 42 C8 42, 3 34, 4 24 C5 14, 11 5, 18 2 Z" fill="url(#arilRuby)"/>
+        <path d="M18 11 C22 14, 25 20, 24 27 C23 32, 19 35, 15 34 C11 33, 10 28, 11 22 C12 16, 15 12, 18 11 Z" fill="rgba(255,215,225,0.22)"/>
+        <ellipse cx="13.5" cy="15.5" rx="2.8" ry="5.4" transform="rotate(-18 13.5 15.5)" fill="rgba(255,255,255,0.68)"/>
+        <circle cx="11.5" cy="10.2" r="1.4" fill="rgba(255,255,255,0.92)"/>
+      </symbol>
+
+      <!-- Sculpted Pomegranate Seed 2: Garnet -->
+      <symbol id="seed-garnet" viewBox="0 0 36 44">
+        <path d="M16 3 C24 4, 33 12, 33 23 C33 34, 26 42, 17 42 C8 42, 3 34, 4 23 C5 12, 10 4, 16 3 Z" fill="url(#arilGarnet)"/>
+        <path d="M17 12 C21 14, 24 20, 23 27 C22 32, 18 35, 14 34 C11 33, 10 28, 11 22 C12 16, 14 13, 17 12 Z" fill="rgba(255,190,205,0.2)"/>
+        <ellipse cx="13" cy="16" rx="2.6" ry="5" transform="rotate(-14 13 16)" fill="rgba(255,255,255,0.58)"/>
+        <circle cx="11.2" cy="10.5" r="1.3" fill="rgba(255,255,255,0.85)"/>
+      </symbol>
+
+      <!-- Sculpted Pomegranate Seed 3: Antique Gold -->
+      <symbol id="seed-gold" viewBox="0 0 36 44">
+        <path d="M19 2 C27 6, 33 15, 32 26 C31 35, 24 42, 15 41 C7 40, 3 33, 5 23 C6 13, 12 5, 19 2 Z" fill="url(#arilGold)"/>
+        <ellipse cx="14" cy="15.5" rx="2.8" ry="5.2" transform="rotate(-20 14 15.5)" fill="rgba(255,255,255,0.72)"/>
+        <circle cx="12" cy="10" r="1.4" fill="rgba(255,255,255,0.95)"/>
+      </symbol>
+
+      <!-- Sculpted Pomegranate Seed 4: Emerald -->
+      <symbol id="seed-emerald" viewBox="0 0 36 44">
+        <path d="M17 2 C25 6, 32 15, 31 26 C30 35, 23 42, 15 41 C7 40, 3 32, 4 22 C6 12, 11 5, 17 2 Z" fill="url(#arilEmerald)"/>
+        <ellipse cx="13.5" cy="15.5" rx="2.6" ry="5" transform="rotate(-16 13.5 15.5)" fill="rgba(255,255,255,0.58)"/>
+        <circle cx="11.5" cy="10.5" r="1.3" fill="rgba(255,255,255,0.85)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= MINIMAL EDITORIAL TOP STRIP (ZERO DUPLICATE NAV!) ================= -->
+  <header class="bg-granum-obsidian border-b border-white/[0.07]">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 gap-4">
+        <!-- Brand -->
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <img src="logo-icon.svg" alt="GRANUM" class="w-8 h-8">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-display text-sm font-extrabold tracking-[0.14em] text-granum-cream">GRANUM</span>
+            <span class="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.18em] text-white/50">СНТ УжУ • 1–3 квітня 2027 • Ужгород</span>
+          </div>
+        </a>
+
+        <!-- Minimal Right Controls (Single UA/EN + Cabinet + Mobile Menu) -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono text-white/55 hover:text-granum-brassLight transition mr-1">
+            <span>@granum_uzh</span>
+          </a>
+          <div data-granum-lang-switch data-no-i18n class="inline-flex items-center rounded-full bg-white/[0.08] border border-granum-brass/35 p-0.5 shrink-0 text-[10px] font-mono font-bold select-none" role="group" aria-label="Language switcher">
+            <button type="button" data-lang-btn="uk" onclick="GranumI18n.setLang('uk')" class="px-2 py-1 rounded-full transition cursor-pointer leading-none">UA</button>
+            <button type="button" data-lang-btn="en" onclick="GranumI18n.setLang('en')" class="px-2 py-1 rounded-full transition cursor-pointer leading-none">EN</button>
+          </div>
+          <div data-auth-slot class="shrink-0">
+            <a href="cabinet.html" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-semibold border border-white/15 transition whitespace-nowrap">
+              <i data-lucide="user-circle" class="w-3.5 h-3.5 text-granum-brassLight"></i>
+              <span class="hidden sm:inline">Кабінет</span>
+            </a>
+          </div>
+          <button onclick="toggleMobileMenu()" aria-label="Меню" class="lg:hidden p-2 rounded-xl text-white/85 hover:bg-white/10 transition shrink-0">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-granum-obsidian border-t border-white/10">
+      <div class="px-4 py-4 space-y-1.5 text-sm">
+        <div class="grid grid-cols-2 gap-2 pb-2">
+          <a href="cabinet.html" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-granum-brassLight font-bold text-xs border border-granum-brass/35">
+            <i data-lucide="user-circle" class="w-4 h-4"></i>
+            <span>Особистий кабінет</span>
+          </a>
+          <button onclick="toggleMobileMenu(); openFeedbackModal()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl burgundy-gradient text-white font-bold text-xs border border-white/15">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>Відгук про форум</span>
+          </button>
+        </div>
+        <a href="#portals" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10 font-semibold">Секції форуму</a>
+        <a href="#program" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10">Програма 1–3 квітня</a>
+        <a href="#registrations" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10">Реєстрація на події</a>
+        <a href="#standards" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10">Стандарти та резолюція</a>
+        <a href="#story-card" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10">Картка для Stories</a>
+        <a href="#partners" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white/90 hover:bg-white/10">Партнерам і спонсорам</a>
+        <button type="button" onclick="toggleMobileMenu(); installGranumApp()" class="mt-2 w-full py-2.5 px-3 rounded-xl dark-emerald-gradient border border-granum-brass/40 text-granum-brassLight text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Встановити як мобільний додаток</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO: PURE 2-COLUMN SPLIT BENTO + FLOATING PILL NAV (ZERO CLUTTER OVER PHOTO!) ================= -->
+  <section class="relative pt-4 sm:pt-6 pb-10 sm:pb-14">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+      <!-- Abundant Static Jewel Pomegranate Seeds around Hero Bento (Cleanly on seams, corners & margins — ZERO overlap with text!) -->
+      <svg class="granum-seed w-7 h-9 sm:w-9 sm:h-11 -top-3 left-8 sm:left-12" style="--seed-rot:-24deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-6 h-8 sm:w-8 sm:h-10 top-10 left-1/2 -translate-x-1/2 hidden lg:block" style="--seed-rot:16deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-7 h-9 sm:w-9 sm:h-11 top-5 right-7 sm:right-12" style="--seed-rot:28deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-5 h-7 sm:w-7 sm:h-9 top-36 right-4 sm:right-6 hidden md:block" style="--seed-rot:-18deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-6 h-8 sm:w-8 sm:h-10 bottom-24 left-5 sm:left-8 hidden md:block" style="--seed-rot:34deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-6 h-8 sm:w-8 sm:h-10 bottom-14 right-8 sm:right-14 hidden sm:block" style="--seed-rot:-28deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-6 h-8 sm:w-7 sm:h-9 -bottom-3 left-[22%] hidden lg:block" style="--seed-rot:19deg;"><use href="#seed-garnet"/></svg>
+      <svg class="granum-seed w-6 h-8 sm:w-7 sm:h-9 -bottom-3 right-[20%] hidden lg:block" style="--seed-rot:-22deg;"><use href="#seed-ruby"/></svg>
+
+      <!-- 2-Column Split Bento Hero -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 items-stretch relative">
+
+        <!-- LEFT BENTO: Pure, Unobstructed Single-Pomegranate Editorial Photography -->
+        <div class="bento-card relative overflow-hidden min-h-[340px] sm:min-h-[460px] lg:min-h-[580px] bg-granum-emeraldNight border border-white/10 shadow-granum">
+          <img
+            src="assets/hero-granum-art.jpg?v=20261217v9"
+            alt="GRANUM — стиглий гранат на смарагдовому оксамиті"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-[#070E0B]/45 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+
+        <!-- RIGHT BENTO: Deep Velvet Burgundy Editorial Typography Block -->
+        <div class="bento-card relative overflow-hidden min-h-[420px] sm:min-h-[480px] lg:min-h-[580px] flex flex-col justify-between items-center text-center px-7 py-10 sm:px-12 sm:py-14 border border-granum-brass/30 shadow-burgundy-glow"
+             style="background: radial-gradient(ellipse 85% 75% at 50% 22%, #82142A 0%, #6B0F1A 52%, #470A13 100%);">
+
+          <!-- Top Micro Eyebrow -->
+          <div class="relative z-10">
+            <div class="font-display text-xs sm:text-sm font-extrabold tracking-[0.26em] text-granum-cream">GRANUM</div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight/90 mt-1.5">
+              Міжнародний студентський форум • СНТ УжУ
+            </div>
+          </div>
+
+          <!-- Center Balanced Headline + Concise Marketing Copy -->
+          <div class="relative z-10 my-7 max-w-lg">
+            <h1 class="font-display text-[1.75rem] sm:text-[2.45rem] xl:text-[2.75rem] font-extrabold uppercase leading-[1.04] text-granum-cream">
+              Різні зерна істин —
+              <span class="block text-granum-brassLight mt-2">одна спільна основа</span>
+            </h1>
+
+            <p class="mt-5 text-xs sm:text-sm text-granum-cream/85 max-w-md mx-auto leading-relaxed">
+              Три дні в Ужгороді, де фундаментальна наука, студентське лідерство та бізнес формують спільні рішення для майбутнього України.
+            </p>
+
+            <!-- Single Clean Primary CTA + Subtle Secondary Link -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button onclick="openGoogleForm('participant')" class="px-7 py-3.5 rounded-full bg-granum-obsidian hover:bg-granum-emeraldNight text-granum-cream text-xs font-display font-bold uppercase tracking-wider border border-granum-brass/50 shadow-xl transition flex items-center gap-3 cursor-pointer">
+                <span>Подати заявку</span>
+                <span class="w-5 h-5 rounded-full brass-gradient text-granum-darkText flex items-center justify-center">
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </button>
+              <a href="#program" class="text-xs font-semibold text-granum-cream/80 hover:text-granum-brassLight underline underline-offset-4 transition">
+                Програма 1–3 квітня
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Editorial Quote -->
+          <div class="relative z-10 pb-2 lg:pb-7">
+            <p class="font-serif italic text-sm sm:text-base text-granum-cream/75">
+              «Де кожна дисципліна та культура — окреме зерно пізнання»
+            </p>
+          </div>
+        </div>
+
+        <!-- FLOATING CREAM PILL NAVIGATION BAR (SINGLE CLEAN NAVIGATION — NO DUPLICATES!) -->
+        <nav aria-label="Головна навігація" class="hidden lg:flex items-center gap-1 granum-pill-nav rounded-full px-2.5 py-2 absolute -bottom-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap">
+          <a href="#portals" class="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider text-granum-darkText hover:bg-granum-emeraldScience hover:text-white transition">Секції</a>
+          <a href="#program" class="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider text-granum-darkText hover:bg-granum-emeraldScience hover:text-white transition">Програма</a>
+          <a href="#registrations" class="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider text-granum-darkText hover:bg-granum-emeraldScience hover:text-white transition">Реєстрація</a>
+          <a href="#standards" class="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider text-granum-darkText hover:bg-granum-emeraldScience hover:text-white transition">Стандарти та резолюція</a>
+          <a href="#partners" class="px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider text-granum-darkText hover:bg-granum-emeraldScience hover:text-white transition">Партнерам</a>
+          <button onclick="openGoogleForm('participant')" class="ml-1.5 px-5 py-2 rounded-full bg-granum-obsidian hover:bg-granum-emeraldScience text-granum-cream text-[11px] font-bold uppercase tracking-wider transition cursor-pointer">
+            Узяти участь
+          </button>
+        </nav>
+
+      </div>
+
+      <!-- Clean Architectural Key Facts Strip (Below Hero — Zero Overlap!) -->
+      <div class="mt-6 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-granum-surface border border-white/[0.08] px-5 py-4">
+          <div class="font-display text-lg sm:text-xl font-extrabold text-granum-brassLight">1–3 квітня</div>
+          <div class="text-xs text-white/60 mt-1">2027 рік • Ужгород</div>
+        </div>
+        <div class="rounded-2xl bg-granum-surface border border-white/[0.08] px-5 py-4">
+          <div class="font-display text-lg sm:text-xl font-extrabold text-granum-cream">150 учасників</div>
+          <div class="text-xs text-white/60 mt-1">Конкурсний відбір</div>
+        </div>
+        <div class="rounded-2xl bg-granum-surface border border-white/[0.08] px-5 py-4">
+          <div class="font-display text-lg sm:text-xl font-extrabold text-emerald-300">5 + 1 напрямів</div>
+          <div class="text-xs text-white/60 mt-1">Наукові секції та Arena</div>
+        </div>
+        <div class="rounded-2xl bg-granum-surface border border-white/[0.08] px-5 py-4">
+          <div class="font-display text-lg sm:text-xl font-extrabold text-rose-300">Сертифікат</div>
+          <div class="text-xs text-white/60 mt-1">Та електронний збірник</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 1: EDITORIAL DISPLAY HEADLINE + FILTERABLE BENTO CAROUSEL (5+1) ================= -->
+  <section id="portals" class="relative py-16 sm:py-24" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+      <!-- Abundant Static Editorial Seeds around Section 1 Headline & Carousel (Strictly in outer negative space) -->
+      <svg class="granum-seed w-7 h-9 sm:w-9 sm:h-11 top-2 left-4 sm:left-14 hidden sm:block" style="--seed-rot:-20deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-6 h-8 top-24 left-[14%] hidden lg:block" style="--seed-rot:28deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-7 h-9 sm:w-9 sm:h-11 top-4 right-5 sm:right-16 hidden sm:block" style="--seed-rot:30deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-6 h-8 top-28 right-[13%] hidden lg:block" style="--seed-rot:-26deg;"><use href="#seed-garnet"/></svg>
+      <svg class="granum-seed w-5 h-7 top-44 left-[26%] hidden xl:block" style="--seed-rot:15deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-5 h-7 top-44 right-[25%] hidden xl:block" style="--seed-rot:-18deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-7 h-9 -bottom-2 left-[18%] hidden md:block" style="--seed-rot:-24deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-6 h-8 -bottom-1 right-[22%] hidden md:block" style="--seed-rot:22deg;"><use href="#seed-gold"/></svg>
+
+      <!-- Centered Bracketed Eyebrow + Giant Display Headline -->
+      <div class="text-center max-w-4xl mx-auto mb-10 sm:mb-12">
+        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold mb-4">
+          [ • ] Напрями форуму
+        </div>
+        <h2 class="font-display text-[1.9rem] sm:text-[3rem] lg:text-[3.8rem] font-extrabold uppercase leading-[0.98] text-granum-cream">
+          П’ять наукових секцій та Project Arena
+        </h2>
+        <p class="text-xs sm:text-sm text-white/60 mt-4">
+          До 30 відібраних учасників у кожній секції • Оберіть картку, щоб переглянути теми й регламент
+        </p>
+      </div>
+
+      <!-- Filter Bar + Carousel Arrows -->
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <button type="button" onclick="scrollBentoCarousel(-1)" aria-label="Попередні секції" class="w-10 h-10 rounded-full bg-granum-cream text-granum-obsidian hover:bg-granum-brassLight transition flex items-center justify-center shrink-0 cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+
+        <div class="flex items-center gap-3 sm:gap-6 overflow-x-auto no-scrollbar py-1 text-[10px] sm:text-xs font-mono uppercase tracking-[0.14em] whitespace-nowrap">
+          <button type="button" data-bento-filter="all" onclick="filterBentoCards('all')" class="editorial-filter-btn is-active font-bold cursor-pointer">[ Усі напрями ]</button>
+          <span class="text-white/20">|</span>
+          <button type="button" data-bento-filter="science" onclick="filterBentoCards('science')" class="editorial-filter-btn font-bold cursor-pointer">[ Природничі та ІТ ]</button>
+          <span class="text-white/20">|</span>
+          <button type="button" data-bento-filter="leadership" onclick="filterBentoCards('leadership')" class="editorial-filter-btn font-bold cursor-pointer">[ Суспільні та медіа ]</button>
+          <span class="text-white/20">|</span>
+          <button type="button" data-bento-filter="arena" onclick="filterBentoCards('arena')" class="editorial-filter-btn font-bold cursor-pointer">[ Стартапи та Гала ]</button>
+        </div>
+
+        <button type="button" onclick="scrollBentoCarousel(1)" aria-label="Наступні секції" class="w-10 h-10 rounded-full bg-granum-cream text-granum-obsidian hover:bg-granum-brassLight transition flex items-center justify-center shrink-0 cursor-pointer">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Horizontal Bento Showcase Track -->
+      <div id="bentoSectionTrack" class="bento-carousel flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar pb-4 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+
+        <!-- CARD 1: BIOS & VITAE -->
+        <a href="bios-vitae.html" data-bento-cat="science" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[360px] lg:w-[390px] min-h-[380px] p-7 flex flex-col justify-between text-granum-cream border border-emerald-400/20"
+           style="background: linear-gradient(155deg, #0E5C45 0%, #064E3B 58%, #042E22 100%);">
+          <svg class="granum-seed w-6 h-8 top-5 right-5" style="--seed-rot:18deg;"><use href="#seed-ruby"/></svg>
+          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-200/90 font-bold pr-8">
+            [ 1. Шавлієвий • Біологія та медицина ]
+          </div>
+          <div class="my-auto pt-6">
+            <img src="assets/logos/logo_1_bios_vitae.svg?v=20261220v16" alt="Логотип BIOS &amp; VITAE" class="w-16 h-16 rounded-[18px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/25 mb-5">
+            <h3 class="font-display text-2xl sm:text-[1.7rem] font-extrabold uppercase leading-[1.06] text-white">
+              BIOS & VITAE
+            </h3>
+            <p class="text-xs sm:text-sm text-emerald-100/85 mt-3 leading-relaxed">
+              Біологія, хімія, медицина, стоматологія, фармація, біотехнології та збереження екосистем Карпат.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-granum-obsidian text-granum-cream text-[11px] font-bold uppercase tracking-wider group-hover:bg-granum-brassLight group-hover:text-granum-obsidian transition">
+              <span>Детальніше</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- CARD 2: QUANTUM & CODE -->
+        <a href="quantum-code.html" data-bento-cat="science" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[360px] lg:w-[390px] min-h-[380px] p-7 flex flex-col justify-between text-granum-cream border border-blue-400/20"
+           style="background: linear-gradient(155deg, #1B3B73 0%, #10254D 58%, #09152D 100%);">
+          <svg class="granum-seed w-6 h-8 bottom-6 right-5" style="--seed-rot:-22deg;"><use href="#seed-gold"/></svg>
+          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-blue-200/90 font-bold">
+            [ 2. Сапфіровий • Фізика, математика та ІТ ]
+          </div>
+          <div class="my-auto pt-6">
+            <img src="assets/logos/logo_2_quantum_code.svg?v=20261220v16" alt="Логотип QUANTUM &amp; CODE" class="w-16 h-16 rounded-[18px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/25 mb-5">
+            <h3 class="font-display text-2xl sm:text-[1.7rem] font-extrabold uppercase leading-[1.06] text-white">
+              QUANTUM & CODE
+            </h3>
+            <p class="text-xs sm:text-sm text-blue-100/85 mt-3 leading-relaxed">
+              Фізика, математика, інформаційні технології, штучний інтелект, кібербезпека та інженерія відбудови.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-granum-obsidian text-granum-cream text-[11px] font-bold uppercase tracking-wider group-hover:bg-granum-brassLight group-hover:text-granum-obsidian transition">
+              <span>Детальніше</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- EDITORIAL PHOTO CARD: GALA EVENING -->
+        <a href="#program" data-bento-cat="arena leadership" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[340px] lg:w-[370px] min-h-[380px] overflow-hidden border border-granum-brass/30">
+          <img src="assets/gala-granum-art.jpg" alt="Урочистий Гала-вечір GRANUM" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#070E0B]/92 via-[#070E0B]/20 to-transparent"></div>
+          <div class="relative z-10 h-full p-7 flex flex-col justify-end">
+            <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-granum-brassLight font-bold">
+              [ Субота, 3 квітня 2027 ]
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-white mt-1.5 leading-tight">
+              Гала-вечір «GRANUM»
+            </h3>
+            <p class="text-xs text-white/80 mt-2 leading-relaxed">
+              Нагородження лауреатів п’яти наукових секцій, камерна музика та урочисте закриття форуму.
+            </p>
+          </div>
+        </a>
+
+        <!-- CARD 3: LOGOS & CULTURA -->
+        <a href="logos-cultura.html" data-bento-cat="leadership" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[360px] lg:w-[390px] min-h-[380px] p-7 flex flex-col justify-between text-granum-cream border border-rose-400/20"
+           style="background: linear-gradient(155deg, #8B2235 0%, #6B0F1A 58%, #420810 100%);">
+          <svg class="granum-seed w-6 h-8 top-5 right-5" style="--seed-rot:-18deg;"><use href="#seed-gold"/></svg>
+          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-rose-200/90 font-bold pr-8">
+            [ 3. Теракотовий • Гуманітарні науки ]
+          </div>
+          <div class="my-auto pt-6">
+            <img src="assets/logos/logo_3_logos_cultura.svg?v=20261220v16" alt="Логотип LOGOS &amp; CULTURA" class="w-16 h-16 rounded-[18px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/25 mb-5">
+            <h3 class="font-display text-2xl sm:text-[1.7rem] font-extrabold uppercase leading-[1.06] text-white">
+              LOGOS & CULTURA
+            </h3>
+            <p class="text-xs sm:text-sm text-rose-100/85 mt-3 leading-relaxed">
+              Історія, філологія, психологія, педагогіка, культурологія та полікультурна спадщина Закарпаття.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-granum-obsidian text-granum-cream text-[11px] font-bold uppercase tracking-wider group-hover:bg-granum-brassLight group-hover:text-granum-obsidian transition">
+              <span>Детальніше</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- CARD 4: CIVITAS & IUS -->
+        <a href="civitas-ius.html" data-bento-cat="leadership" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[360px] lg:w-[390px] min-h-[380px] p-7 flex flex-col justify-between text-granum-cream border border-purple-400/20"
+           style="background: linear-gradient(155deg, #5A1E57 0%, #3E123C 58%, #240823 100%);">
+          <svg class="granum-seed w-6 h-8 bottom-6 right-5" style="--seed-rot:20deg;"><use href="#seed-ruby"/></svg>
+          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-purple-200/90 font-bold">
+            [ 4. Сливовий • Право, політика й економіка ]
+          </div>
+          <div class="my-auto pt-6">
+            <img src="assets/logos/logo_4_civitas_ius.svg?v=20261220v16" alt="Логотип CIVITAS &amp; IUS" class="w-16 h-16 rounded-[18px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/25 mb-5">
+            <h3 class="font-display text-2xl sm:text-[1.7rem] font-extrabold uppercase leading-[1.06] text-white">
+              CIVITAS & IUS
+            </h3>
+            <p class="text-xs sm:text-sm text-purple-100/85 mt-3 leading-relaxed">
+              Правознавство, міжнародні відносини, політологія, економіка прикордоння та державне управління.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-granum-obsidian text-granum-cream text-[11px] font-bold uppercase tracking-wider group-hover:bg-granum-brassLight group-hover:text-granum-obsidian transition">
+              <span>Детальніше</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- CARD 5: TERRA & VOX -->
+        <a href="terra-vox.html" data-bento-cat="leadership" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[360px] lg:w-[390px] min-h-[380px] p-7 flex flex-col justify-between text-granum-cream border border-teal-400/20"
+           style="background: linear-gradient(155deg, #106A6A 0%, #094B4B 58%, #042D2D 100%);">
+          <svg class="granum-seed w-6 h-8 top-5 right-5" style="--seed-rot:-16deg;"><use href="#seed-gold"/></svg>
+          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-teal-200/90 font-bold pr-8">
+            [ 5. Бірюзовий • Туризм і комунікації ]
+          </div>
+          <div class="my-auto pt-6">
+            <img src="assets/logos/logo_5_terra_vox.svg?v=20261220v16" alt="Логотип TERRA &amp; VOX" class="w-16 h-16 rounded-[18px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/25 mb-5">
+            <h3 class="font-display text-2xl sm:text-[1.7rem] font-extrabold uppercase leading-[1.06] text-white">
+              TERRA & VOX
+            </h3>
+            <p class="text-xs sm:text-sm text-teal-100/85 mt-3 leading-relaxed">
+              Гостинність, індустрія подій, журналістика, стратегічні комунікації, PR і медіаграмотність.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-granum-obsidian text-granum-cream text-[11px] font-bold uppercase tracking-wider group-hover:bg-granum-brassLight group-hover:text-granum-obsidian transition">
+              <span>Детальніше</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- CARD 6: PROJECT ARENA (ACTIVITY) -->
+        <a href="project-arena.html" data-bento-cat="arena" class="bento-card bento-card-hover group relative shrink-0 w-[84vw] sm:w-[360px] lg:w-[390px] min-h-[380px] p-7 flex flex-col justify-between text-granum-darkText border border-granum-brassLight/50"
+           style="background: linear-gradient(155deg, #E5C158 0%, #C9A227 58%, #A27D14 100%);">
+          <svg class="granum-seed w-6 h-8 top-5 right-5" style="--seed-rot:24deg;"><use href="#seed-garnet"/></svg>
+          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-granum-darkText/80 font-bold pr-8">
+            [ Активність • Вохристий • П’ятниця, 2 квітня о 14:00 ]
+          </div>
+          <div class="my-auto pt-6">
+            <img src="assets/logos/logo_6_project_arena.svg?v=20261220v16" alt="Логотип PROJECT ARENA" class="w-16 h-16 rounded-[18px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.6)] ring-1 ring-black/15 mb-5">
+            <h3 class="font-display text-2xl sm:text-[1.7rem] font-extrabold uppercase leading-[1.06] text-granum-darkText">
+              PROJECT ARENA
+            </h3>
+            <p class="text-xs sm:text-sm text-granum-darkText/85 mt-3 leading-relaxed font-medium">
+              Відкрита п’ятнична активність форуму: презентація студентських стартапів, проєктів та ініціатив у вільному форматі — без окремої реєстрації та без оцінювання.
+            </p>
+          </div>
+          <div class="pt-5">
+            <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-granum-obsidian text-granum-cream text-[11px] font-bold uppercase tracking-wider group-hover:bg-granum-burgundyCivic transition">
+              <span>Про активність</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: EDITORIAL ROLE SELECTOR (QUIZ) + 6 REGISTRATIONS ================= -->
+  <section id="registrations" class="relative py-16 sm:py-24 border-t border-white/[0.08]" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+      <!-- Static Editorial Pomegranate Seeds around Role Navigator -->
+      <svg class="granum-seed w-7 h-9 sm:w-9 sm:h-11 top-3 right-8 sm:right-16 hidden sm:block" style="--seed-rot:-22deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-6 h-8 top-28 right-[32%] hidden lg:block" style="--seed-rot:24deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-6 h-8 top-[46%] left-2 sm:left-5 hidden md:block" style="--seed-rot:32deg;"><use href="#seed-garnet"/></svg>
+      <svg class="granum-seed w-6 h-8 bottom-12 right-5 sm:right-10 hidden md:block" style="--seed-rot:-18deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-5 h-7 bottom-4 left-[36%] hidden lg:block" style="--seed-rot:16deg;"><use href="#seed-ruby"/></svg>
+
+      <!-- Top Giant Left-Aligned Headline -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div class="max-w-3xl">
+          <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold mb-3">
+            [ • ] Навігатор участі
+          </div>
+          <h2 class="font-display text-[1.9rem] sm:text-[3rem] lg:text-[3.7rem] font-extrabold uppercase leading-[0.98] text-granum-cream">
+            Оберіть свій формат участі
+          </h2>
+        </div>
+        <button type="button" onclick="copyEnglishInviteLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-granum-brassLight text-granum-cream hover:text-granum-obsidian border border-granum-brass/35 text-[11px] font-mono font-bold uppercase tracking-wider transition self-start whitespace-nowrap cursor-pointer">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>Скопіювати EN-посилання</span>
+        </button>
+      </div>
+
+      <!-- 2-Column Editorial Selector Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-14">
+        <!-- Left Context & Certification -->
+        <div class="lg:col-span-4 space-y-5">
+          <p class="text-xs sm:text-sm text-white/70 leading-relaxed">
+            Кожна подія форуму має окрему форму реєстрації — сформуйте власний маршрут на всі три дні за хвилину.
+          </p>
+
+          <div class="bento-card p-6 dark-emerald-gradient border border-granum-brass/35 space-y-2.5">
+            <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">[ Сертифікат і збірник ]</div>
+            <p class="text-xs text-emerald-100/90 leading-relaxed">
+              Кожен зареєстрований учасник отримує <strong class="text-white">офіційний сертифікат</strong> участі у форумі, а схвалені тези публікуються в електронному науковому збірнику GRANUM.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 4 Interactive Role Rows (Consistent Formal "Ви" Tone!) -->
+        <div class="lg:col-span-8 space-y-3" role="tablist" aria-label="Сценарії участі">
+          <div class="flex items-center justify-between pb-1.5">
+            <span class="font-display text-sm sm:text-base font-bold uppercase text-granum-cream">Яка роль вам найближча?</span>
+            <span class="text-[11px] font-mono text-granum-brassLight">[ 3 формати ]</span>
+          </div>
+
+          <button type="button" id="persona-tab-speaker" onclick="switchPersona('speaker')" class="editorial-quiz-row is-active w-full text-left px-4 sm:px-5 py-4 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4 cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <span id="persona-dot-speaker" class="font-mono text-xs font-bold text-granum-brassLight shrink-0">[ • ]</span>
+              <span class="font-display text-xs sm:text-sm font-bold uppercase text-granum-cream">Студент-доповідач</span>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-granum-emeraldScience/80 text-emerald-200 font-bold shrink-0">Тези і виступ</span>
+          </button>
+
+          <button type="button" id="persona-tab-international" onclick="switchPersona('international')" class="editorial-quiz-row w-full text-left px-4 sm:px-5 py-4 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4 cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <span id="persona-dot-international" class="font-mono text-xs font-bold text-white/40 shrink-0">[   ]</span>
+              <span class="font-display text-xs sm:text-sm font-bold uppercase text-granum-cream">Міжнародний учасник</span>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-granum-burgundyCivic/80 text-rose-200 font-bold shrink-0">Делегації</span>
+          </button>
+
+          <button type="button" id="persona-tab-guest" onclick="switchPersona('guest')" class="editorial-quiz-row w-full text-left px-4 sm:px-5 py-4 rounded-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4 cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <span id="persona-dot-guest" class="font-mono text-xs font-bold text-white/40 shrink-0">[   ]</span>
+              <span class="font-display text-xs sm:text-sm font-bold uppercase text-granum-cream">Слухач або партнер форуму</span>
+            </div>
+            <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-white/80 font-bold shrink-0">Участь / Бізнес</span>
+          </button>
+
+          <!-- Dynamic Details: Speaker -->
+          <div id="persona-panel-speaker" class="persona-panel pt-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/80 p-5 rounded-2xl bg-granum-surface border border-white/10 leading-relaxed">
+              <div><strong class="text-granum-brassLight block mb-1">1. Оберіть секцію</strong>Перегляньте тематику п’яти наукових секцій і підготуйте авторські тези.</div>
+              <div><strong class="text-granum-brassLight block mb-1">2. Пройдіть відбір</strong>Заповніть основну форму. Тези проходять перевірку на оригінальність; регламент виступу — 7 хв і 5 хв запитань.</div>
+              <div><strong class="text-granum-brassLight block mb-1">3. Отримайте відзнаку</strong>Офіційний сертифікат учасника, публікація в електронному збірнику та участь у нагородженні.</div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoiWmTVZNNljL0CqIolFL2Yf-YKjAn8CTCLMoyepFNNLLuFg/viewform" target="_blank" rel="noopener noreferrer" class="flex-1 px-6 py-4 rounded-2xl burgundy-gradient hover:brightness-110 text-white text-xs sm:text-sm font-display font-bold uppercase tracking-wider flex items-center justify-between border border-granum-brass/40 transition">
+                <span>Подати тези на форум</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-granum-brassLight"></i>
+              </a>
+              <a href="#standards" class="px-5 py-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] text-granum-cream text-xs font-bold uppercase tracking-wider flex items-center justify-center border border-white/15 transition whitespace-nowrap">
+                Критерії 100 балів
+              </a>
+            </div>
+          </div>
+
+          <!-- Dynamic Details: International -->
+          <div id="persona-panel-international" class="persona-panel hidden pt-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/80 p-5 rounded-2xl bg-granum-surface border border-white/10 leading-relaxed">
+              <div><strong class="text-granum-brassLight block mb-1">1. Міжнародний діалог</strong>Форум об’єднує студентів і молодих дослідників України, Вірменії, Румунії та європейських університетів-партнерів.</div>
+              <div><strong class="text-granum-brassLight block mb-1">2. Логістика та деталі</strong>З усіх питань щодо участі делегацій, логістики та перебування в Ужгороді пишіть нам напряму в Instagram @granum_uzh.</div>
+              <div><strong class="text-granum-brassLight block mb-1">3. Сертифікат і культура</strong>Офіційний сертифікат учасника, культурна екскурсія Ужгородом та Гала-вечір «GRANUM».</div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoiWmTVZNNljL0CqIolFL2Yf-YKjAn8CTCLMoyepFNNLLuFg/viewform" target="_blank" rel="noopener noreferrer" class="flex-1 px-6 py-4 rounded-2xl burgundy-gradient hover:brightness-110 text-white text-xs sm:text-sm font-display font-bold uppercase tracking-wider flex items-center justify-between border border-granum-brass/40 transition">
+                <span>Реєстрація міжнародного учасника</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-granum-brassLight"></i>
+              </a>
+              <button type="button" onclick="copyEnglishInviteLink()" class="px-5 py-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] text-granum-brassLight text-xs font-bold uppercase tracking-wider flex items-center justify-center border border-granum-brass/35 transition whitespace-nowrap cursor-pointer">
+                Поділитися EN-версією
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Details: Listener or Partner -->
+          <div id="persona-panel-guest" class="persona-panel hidden pt-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-white/80 p-5 rounded-2xl bg-granum-surface border border-white/10 leading-relaxed">
+              <div><strong class="text-granum-brassLight block mb-1">1. Для слухачів</strong>Оберіть роль «Слухач» в основній формі, відвідайте панельні дискусії та отримайте офіційний сертифікат учасника.</div>
+              <div><strong class="text-granum-brassLight block mb-1">2. Для бізнесу та фондів</strong>Бажаєте стати партнером або спонсором форуму? Напишіть нам напряму в Instagram — обговоримо формат співпраці.</div>
+              <div><strong class="text-granum-brassLight block mb-1">3. Особистий кабінет</strong>Створіть обліковий запис для доступу до цифрового QR-бейджа учасника або бази талантів партнера.</div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoiWmTVZNNljL0CqIolFL2Yf-YKjAn8CTCLMoyepFNNLLuFg/viewform" target="_blank" rel="noopener noreferrer" class="flex-1 px-6 py-4 rounded-2xl dark-emerald-gradient hover:brightness-110 text-white text-xs sm:text-sm font-display font-bold uppercase tracking-wider flex items-center justify-between border border-granum-brass/40 transition">
+                <span>Реєстрація слухача</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-granum-brassLight"></i>
+              </a>
+              <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="px-5 py-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] text-granum-cream text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-white/15 transition whitespace-nowrap">
+                <svg class="w-4 h-4 text-granum-brassLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>Написати в Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Official Event Registrations + Accommodation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 bento-card bg-granum-surface p-6 sm:p-8 border border-white/10">
+          <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">[ Офіційні анкети ]</div>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-granum-cream mt-1.5 mb-5">П’ять окремих реєстрацій</h3>
+          <ol class="space-y-2.5 text-xs text-white/90">
+            <li class="p-3.5 rounded-2xl bg-granum-emeraldScience/35 border border-emerald-400/30 flex items-center justify-between gap-3">
+              <span><strong class="text-white">1. Основна на форум:</strong> участь як слухач або подача тез</span>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoiWmTVZNNljL0CqIolFL2Yf-YKjAn8CTCLMoyepFNNLLuFg/viewform" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-granum-cream text-granum-obsidian font-bold whitespace-nowrap hover:bg-granum-brassLight transition">Форма ➜</a>
+            </li>
+            <li class="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 flex items-center justify-between gap-3">
+              <span><strong class="text-white">2. Вечірній виступ «Нашої Файти» (День 1)</strong></span>
+              <span class="text-[10px] font-mono text-white/50 bg-white/[0.08] px-3 py-1 rounded-full whitespace-nowrap">Незабаром</span>
+            </li>
+            <li class="p-3.5 rounded-2xl bg-white/[0.035] border border-white/10 flex items-center justify-between gap-3">
+              <span><strong class="text-white">3. «GRANUM Bograch Night» (День 2, вечір)</strong></span>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe1fjmjQzbtZdwysUB8yzFjcNTn4J5ix2sjJ8iXEtk2PJ14sw/viewform" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full brass-gradient text-granum-darkText font-bold whitespace-nowrap hover:brightness-110 transition">Форма ➜</a>
+            </li>
+            <li class="p-3.5 rounded-2xl bg-white/[0.025] border border-white/10 flex items-center justify-between gap-3">
+              <span><strong class="text-white">4. Суботня екскурсія Ужгородом (День 3, ранок)</strong></span>
+              <span class="text-[10px] font-mono text-white/50 bg-white/[0.08] px-3 py-1 rounded-full whitespace-nowrap">Незабаром</span>
+            </li>
+            <li class="p-3.5 rounded-2xl bg-granum-burgundyCivic/40 border border-rose-400/30 flex items-center justify-between gap-3">
+              <span><strong class="text-white">5. Гала-вечір «GRANUM» (День 3, вечір)</strong></span>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdf__f3GjSrBJLkyixik3jBCXo6AU310il7Xc4rMPRPX2FQkA/viewform" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-granum-cream text-granum-obsidian font-bold whitespace-nowrap hover:bg-granum-brassLight transition">Форма ➜</a>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Direct Info & Support Card (Instagram) -->
+        <div class="lg:col-span-5 bento-card bg-granum-cream text-granum-darkText p-6 sm:p-8 border border-granum-brass/40 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-11 h-11 rounded-2xl burgundy-gradient text-granum-brassLight flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-extrabold uppercase text-granum-burgundy leading-tight">За всіма деталями — в Instagram</h3>
+            <p class="text-xs sm:text-sm text-granum-subtleText leading-relaxed">
+              Маєте запитання щодо реєстрації, проживання в Ужгороді, подачі тез чи приїзду делегацій? Напишіть нашій команді в директ — відповідаємо швидко й допоможемо з кожним кроком.
+            </p>
+            <div class="pt-2">
+              <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full burgundy-gradient text-white text-xs font-display font-bold uppercase tracking-wider hover:brightness-110 transition">
+                <span>Написати в Instagram</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-granum-brassLight"></i>
+              </a>
+            </div>
+          </div>
+          <div class="pt-5 mt-6 border-t border-granum-border flex items-center justify-between text-xs font-mono text-granum-emeraldScience font-bold">
+            <span>Ужгород • 1–3 квітня 2027</span>
+            <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="underline">@granum_uzh</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: DAY 1 PARALLEL TRACKS ================= -->
+  <section id="tracks" class="relative py-16 sm:py-24 border-t border-white/[0.08]" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <svg class="granum-seed w-7 h-9 top-2 left-6 sm:left-14 hidden md:block" style="--seed-rot:-24deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-6 h-8 top-8 right-8 sm:right-16 hidden md:block" style="--seed-rot:22deg;"><use href="#seed-gold"/></svg>
+      <svg class="granum-seed w-6 h-8 -bottom-3 left-1/2 -translate-x-1/2 hidden lg:block" style="--seed-rot:-16deg;"><use href="#seed-garnet"/></svg>
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold mb-3">
+          [ • ] Два крила форуму • 1 квітня (14:30 – 17:30)
+        </div>
+        <h2 class="font-display text-[1.85rem] sm:text-[2.8rem] font-extrabold uppercase leading-[1.02] text-granum-cream">
+          Наука шукає істину. Лідерство втілює її в життя.
+        </h2>
+        <p class="mt-4 text-xs sm:text-sm text-white/70 leading-relaxed">
+          У перший день після урочистого відкриття та спільної панельної дискусії учасники обирають один із двох паралельних треків у галереї ІЛЬКО, а ввечері об’єднуються на виступі <strong class="text-granum-brassLight">«Нашої Файти»</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- TRACK 1: SCIENCE LAB -->
+        <div class="bento-card dark-emerald-gradient text-white p-7 sm:p-10 border border-granum-brass/30 shadow-emerald-glow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-emerald-300/25 text-[10px] font-mono uppercase tracking-widest text-emerald-200 font-bold">Трек 1 • Смарагдовий</span>
+              <i data-lucide="microscope" class="w-5 h-5 text-granum-brassLight"></i>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white">Science Lab</h3>
+            <p class="text-xs sm:text-sm text-emerald-100/80 mt-1.5 mb-6">Для студентів-науковців, аспірантів та молодих дослідників</p>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">1. Від чернетки до Scopus і Web of Science</div>
+                <p class="text-xs text-white/75 mt-1">Структура IMRAD, вибір авторитетного журналу, захист від недоброчесних видань та робота з рецензентами.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">2. ШІ-інструменти в науці: межа між помічником і порушенням</div>
+                <p class="text-xs text-white/75 mt-1">Практичний розбір Connected Papers, Elicit, Consensus, Zotero та етичного використання мовних моделей.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">3. Гранти на дослідження та академічна мобільність</div>
+                <p class="text-xs text-white/75 mt-1">Покроковий путівник програмами Horizon Europe, Erasmus+, Visegrad Fund, НФДУ, DAAD і Fulbright.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">4. Наукова комунікація та комерціалізація</div>
+                <p class="text-xs text-white/75 mt-1">Як перетворити дипломне дослідження на патент, технологічний стартап або переконливий виступ.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[11px] font-mono text-emerald-200/85">У п’ятницю: BIOS & VITAE, QUANTUM & CODE</span>
+            <button onclick="openGoogleForm('participant')" class="px-5 py-2.5 rounded-full brass-gradient text-granum-darkText text-xs font-bold uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+              Обрати Science Lab
+            </button>
+          </div>
+        </div>
+
+        <!-- TRACK 2: CIVIC & LEADERSHIP HUB -->
+        <div class="bento-card burgundy-gradient text-white p-7 sm:p-10 border border-granum-brass/35 shadow-burgundy-glow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-rose-300/25 text-[10px] font-mono uppercase tracking-widest text-rose-200 font-bold">Трек 2 • Бургунді</span>
+              <i data-lucide="landmark" class="w-5 h-5 text-granum-brassLight"></i>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white">Civic & Leadership Hub</h3>
+            <p class="text-xs sm:text-sm text-rose-100/80 mt-1.5 mb-6">Для молодих лідерів, громадських активістів та майбутніх управлінців</p>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">1. Доказова політика: як дані стають рішеннями</div>
+                <p class="text-xs text-white/75 mt-1">Чому сучасному управлінцю потрібні соціологи, економісти й аналітики — розбір реальних реформ громад.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">2. Грантрайтинг для молодіжних і громадських ініціатив</div>
+                <p class="text-xs text-white/75 mt-1">Як сформулювати проблему, бюджет і показники ефективності, щоб отримати підтримку міжнародних донорів.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">3. Риторика, дебати та кризові комунікації</div>
+                <p class="text-xs text-white/75 mt-1">Практикум переконливого виступу, протидії маніпуляціям та впевненої взаємодії з медіа.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+                <div class="font-bold text-granum-brassLight">4. Транскордонне лідерство та відновлення</div>
+                <p class="text-xs text-white/75 mt-1">Роль Закарпаття як європейського вузла: партнерство громад, інтеграція ВПО та релокованого бізнесу.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[11px] font-mono text-rose-200/85">У п’ятницю: CIVITAS & IUS, TERRA & VOX, PROJECT ARENA</span>
+            <button onclick="openGoogleForm('participant')" class="px-5 py-2.5 rounded-full brass-gradient text-granum-darkText text-xs font-bold uppercase tracking-wider hover:brightness-110 transition cursor-pointer">
+              Обрати Civic Hub
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: 3-DAY INTERACTIVE PROGRAM ================= -->
+  <section id="program" class="relative py-16 sm:py-24 border-t border-white/[0.08]" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <svg class="granum-seed w-7 h-9 top-2 right-6 sm:right-14 hidden md:block" style="--seed-rot:26deg;"><use href="#seed-ruby"/></svg>
+      <svg class="granum-seed w-6 h-8 -bottom-2 left-10 hidden md:block" style="--seed-rot:-20deg;"><use href="#seed-gold"/></svg>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">[ • ] 1–3 квітня 2027 • Четвер – Субота</span>
+          <h2 class="font-display text-[1.9rem] sm:text-[3rem] font-extrabold uppercase leading-[0.98] text-granum-cream mt-2">
+            Програма форуму
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-white/65 max-w-md leading-relaxed">
+          Усі події відбудуться на знакових локаціях центру Ужгорода — остаточний перелік адрес кожен учасник отримає перед стартом.
+        </p>
+      </div>
+
+      <!-- Day Switcher Tabs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-7">
+        <button id="tab-day-1" onclick="switchProgramDay(1)" class="day-tab active-day text-left p-5 rounded-3xl border border-granum-brass/50 cursor-pointer">
+          <div class="day-sub text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">Четвер • 1 квітня 2027</div>
+          <div class="font-display text-base sm:text-lg font-extrabold uppercase mt-1">«Спільна основа»</div>
+          <div class="text-xs opacity-80 mt-1">Відкриття в Ректораті, Алея можливостей, треки в галереї ІЛЬКО та «Наша Файта»</div>
+        </button>
+
+        <button id="tab-day-2" onclick="switchProgramDay(2)" class="day-tab text-left p-5 rounded-3xl border border-white/15 bg-white text-granum-darkText hover:border-granum-brass cursor-pointer">
+          <div class="day-sub text-[10px] font-mono uppercase tracking-[0.2em] text-granum-emeraldScience font-bold">П’ятниця • 2 квітня 2027</div>
+          <div class="font-display text-base sm:text-lg font-extrabold uppercase mt-1">«Секції, Arena та бограч»</div>
+          <div class="text-xs opacity-75 mt-1">П’ять секцій, фінал Project Arena, резолюція та Bograch Night</div>
+        </button>
+
+        <button id="tab-day-3" onclick="switchProgramDay(3)" class="day-tab text-left p-5 rounded-3xl border border-white/15 bg-white text-granum-darkText hover:border-granum-brass cursor-pointer">
+          <div class="day-sub text-[10px] font-mono uppercase tracking-[0.2em] text-granum-burgundyCivic font-bold">Субота • 3 квітня 2027</div>
+          <div class="font-display text-base sm:text-lg font-extrabold uppercase mt-1">«Ужгород і Гала-вечір»</div>
+          <div class="text-xs opacity-75 mt-1">Екскурсійні маршрути містом та урочисте закриття «GRANUM»</div>
+        </button>
+      </div>
+
+      <!-- DAY 1 -->
+      <div id="program-day-1" class="bento-card bg-granum-cream text-granum-darkText p-6 sm:p-10 border border-granum-brass/35 shadow-granum">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-granum-border">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-granum-emeraldTint text-granum-emeraldScience text-[11px] font-bold uppercase tracking-wider">Четвер, 1 квітня 2027</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-granum-burgundy mt-2">День 1: «Спільна основа»</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-granum-emeraldScience bg-granum-sand px-4 py-2.5 rounded-xl border border-granum-border">
+            <i data-lucide="map-pin" class="w-4 h-4 text-granum-burgundyCivic"></i>
+            <span>Ректорат УжУ • Галерея ІЛЬКО • вул. Фединця, 2</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-emeraldScience text-white flex items-center justify-center text-[10px] font-bold">1</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-emeraldScience bg-granum-emeraldTint px-2.5 py-1 rounded-md">09:00 – 10:00</span>
+              <h4 class="font-bold text-base text-granum-darkText">Реєстрація та Welcome-кава</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Ректорат УжУ</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full burgundy-gradient text-white flex items-center justify-center text-[10px] font-bold">2</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-burgundyCivic bg-rose-50 px-2.5 py-1 rounded-md">10:00 – 11:30</span>
+              <h4 class="font-bold text-base text-granum-burgundy">Урочисте відкриття форуму</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Ректорат УжУ</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full brass-gradient text-granum-darkText flex items-center justify-center text-[10px] font-bold">3</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-darkText bg-amber-100 px-2.5 py-1 rounded-md">11:30 – 12:30</span>
+              <h4 class="font-bold text-base text-granum-darkText">Keynote-виступ</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Ректорат УжУ, велика зала</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-emeraldScience text-white flex items-center justify-center text-[10px] font-bold">4</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-emeraldScience bg-granum-emeraldTint px-2.5 py-1 rounded-md">12:30 – 14:00</span>
+              <h4 class="font-bold text-base text-granum-darkText">Алея можливостей + обід</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Ректорат УжУ</span>
+            </div>
+            <p class="text-xs sm:text-sm text-granum-subtleText mt-1">Ярмарок громадських організацій, фондів і кар’єрних стендів партнерів.</p>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-sand border-2 border-granum-border text-granum-subtleText flex items-center justify-center text-[10px] font-bold">5</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-subtleText bg-granum-sand px-2.5 py-1 rounded-md">14:00 – 14:40</span>
+              <h4 class="font-bold text-base text-granum-darkText">Перехід до галереї ІЛЬКО</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Галерея ІЛЬКО</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-burgundy text-white flex items-center justify-center text-[10px] font-bold">6</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-burgundyCivic bg-rose-50 px-2.5 py-1 rounded-md">14:40 – 15:20</span>
+              <h4 class="font-bold text-base text-granum-darkText">Панельна дискусія</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Галерея ІЛЬКО</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full dark-emerald-gradient text-granum-brassLight flex items-center justify-center text-[10px] font-bold">7</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-white bg-granum-emeraldScience px-2.5 py-1 rounded-md">15:20 – 17:15</span>
+              <h4 class="font-bold text-base text-granum-darkText">Science Lab та Civic Hub</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Галерея ІЛЬКО</span>
+            </div>
+            <div class="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-granum-emeraldTint/75 border border-granum-emeraldScience/25">
+                <strong class="text-granum-emeraldScience">Science Lab:</strong> Scopus/WoS, етика ШІ в науці, міжнародні гранти (Horizon, Erasmus+, Fulbright).
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50 border border-granum-burgundyCivic/20">
+                <strong class="text-granum-burgundyCivic">Civic & Leadership Hub:</strong> доказова політика, адвокація, грантрайтинг і публічні виступи.
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full brass-gradient text-granum-darkText flex items-center justify-center text-[10px] font-bold">8</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-burgundyCivic bg-rose-50 px-2.5 py-1 rounded-md">19:00 – 20:30</span>
+              <h4 class="font-bold text-base text-granum-burgundy">Виступ «Нашої Файти»</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Конференц-зал, вул. Фединця, 2</span>
+            </div>
+            <p class="text-xs sm:text-sm text-granum-subtleText mt-1">Атмосферне завершення першого дня (за окремою реєстрацією).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div id="program-day-2" class="hidden bento-card bg-granum-cream text-granum-darkText p-6 sm:p-10 border border-granum-brass/35 shadow-granum">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-granum-border">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-granum-emeraldTint text-granum-emeraldScience text-[11px] font-bold uppercase tracking-wider">П’ятниця, 2 квітня 2027</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-granum-burgundy mt-2">День 2: Секції, Project Arena та Філармонія</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-granum-emeraldScience bg-granum-sand px-4 py-2.5 rounded-xl border border-granum-border">
+            <i data-lucide="map-pin" class="w-4 h-4 text-granum-burgundyCivic"></i>
+            <span>Локації секцій • Four Seasons • Філармонія</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-emeraldScience text-white flex items-center justify-center text-[10px] font-bold">1</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-emeraldScience bg-granum-emeraldTint px-2.5 py-1 rounded-md">08:45 – 09:30</span>
+              <h4 class="font-bold text-base text-granum-darkText">Збір у локаціях секцій</h4>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-emeraldScience text-white flex items-center justify-center text-[10px] font-bold">2</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-emeraldScience bg-granum-emeraldTint px-2.5 py-1 rounded-md">09:30 – 11:15</span>
+              <h4 class="font-bold text-base text-granum-darkText">Блок доповідей №1 у п’яти наукових секціях</h4>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a href="bios-vitae.html" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold hover:bg-emerald-900 hover:text-white transition">1. BIOS & VITAE ➜</a>
+              <a href="quantum-code.html" class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 text-xs font-bold hover:bg-blue-900 hover:text-white transition">2. QUANTUM & CODE ➜</a>
+              <a href="logos-cultura.html" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-900 text-xs font-bold hover:bg-rose-900 hover:text-white transition">3. LOGOS & CULTURA ➜</a>
+              <a href="civitas-ius.html" class="px-3 py-1.5 rounded-lg bg-purple-100 text-purple-900 text-xs font-bold hover:bg-purple-900 hover:text-white transition">4. CIVITAS & IUS ➜</a>
+              <a href="terra-vox.html" class="px-3 py-1.5 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold hover:bg-teal-900 hover:text-white transition">5. TERRA & VOX ➜</a>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-sand border-2 border-granum-border text-granum-subtleText flex items-center justify-center text-[10px] font-bold">3</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-subtleText bg-granum-sand px-2.5 py-1 rounded-md">11:15 – 11:35</span>
+              <h4 class="font-bold text-base text-granum-darkText">Кава-брейк</h4>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-emeraldScience text-white flex items-center justify-center text-[10px] font-bold">4</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-emeraldScience bg-granum-emeraldTint px-2.5 py-1 rounded-md">11:35 – 13:00</span>
+              <h4 class="font-bold text-base text-granum-darkText">Блок доповідей №2 у п’яти наукових секціях</h4>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-granum-sand border-2 border-granum-border text-granum-subtleText flex items-center justify-center text-[10px] font-bold">5</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-subtleText bg-granum-sand px-2.5 py-1 rounded-md">13:00 – 14:00</span>
+              <h4 class="font-bold text-base text-granum-darkText">Обід</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Grand Hall Four Seasons</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full brass-gradient text-granum-darkText flex items-center justify-center text-[10px] font-bold">6</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-darkText bg-amber-100 border border-granum-brass/40 px-2.5 py-1 rounded-md">14:00 – 16:00</span>
+              <h4 class="font-bold text-base text-granum-burgundy">Фінал Project Arena</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-granum-subtleText mt-1">Відкрита презентація студентських стартапів, ідей та ініціатив без окремої реєстрації та оцінювання. <a href="project-arena.html" class="text-granum-emeraldScience font-bold underline">Детальніше про активність ➜</a></p>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full burgundy-gradient text-white flex items-center justify-center text-[10px] font-bold">7</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-mono text-xs font-bold text-granum-burgundyCivic bg-rose-50 px-2.5 py-1 rounded-md">16:00 – 17:30</span>
+              <h4 class="font-bold text-base text-granum-burgundy">Підписання Резолюції «Зерна єдності»</h4>
+              <span class="text-[11px] font-mono text-granum-subtleText">• Закарпатська обласна філармонія</span>
+            </div>
+          </div>
+
+          <div class="timeline-item pl-9">
+            <span class="absolute left-0 top-1 w-6 h-6 rounded-full burgundy-gradient text-white flex items-center justify-center text-[10px] font-bold">8</span>
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-[#2D0711] via-[#500E1E] to-[#072C21] text-white border border-granum-brass/35 shadow-xl">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="font-mono text-xs font-bold bg-granum-brass text-granum-darkText px-2.5 py-1 rounded-md">17:30 – 19:00</span>
+                  <h4 class="font-display text-lg sm:text-xl font-extrabold uppercase text-white">Вечірній блок у Філармонії &amp; Bograch Night</h4>
+                </div>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSe1fjmjQzbtZdwysUB8yzFjcNTn4J5ix2sjJ8iXEtk2PJ14sw/viewform" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full brass-gradient text-granum-darkText text-xs font-bold hover:brightness-110 transition whitespace-nowrap">
+                  Реєстрація на бограч ➜
+                </a>
+              </div>
+              <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
+                Урочиста вечірня програма у Філармонії та неформальний «GRANUM Bograch Night» (діє окрема реєстрація).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div id="program-day-3" class="hidden bento-card bg-granum-cream text-granum-darkText p-6 sm:p-10 border border-granum-brass/35 shadow-granum">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-granum-border">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-granum-burgundyCivic text-[11px] font-bold uppercase tracking-wider">Субота, 3 квітня 2027</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-granum-burgundy mt-2">День 3: Екскурсії Ужгородом та Гала-вечір «GRANUM»</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-granum-burgundyCivic bg-granum-sand px-4 py-2.5 rounded-xl border border-granum-border">
+            <i data-lucide="map-pin" class="w-4 h-4 text-granum-emeraldScience"></i>
+            <span>Ужгородський замок / Скансен • Філармонія</span>
+          </div>
+        </div>
+
+        <div class="mb-5 p-5 rounded-2xl bg-white border border-granum-border">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="font-mono text-xs font-bold text-white bg-granum-emeraldScience px-2.5 py-1 rounded-md">10:00 – 13:30</span>
+            <h4 class="font-bold text-base text-granum-darkText">Екскурсійний блок (Ужгородський замок / Скансен)</h4>
+          </div>
+          <p class="text-xs sm:text-sm text-granum-subtleText leading-relaxed">
+            Відкритий для іногородніх делегацій та всіх охочих за окремою реєстрацією: історичний центр, набережна, Ужгородський замок і Скансен.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+          <div class="p-4 rounded-xl bg-granum-sand border border-granum-border text-xs text-granum-subtleText flex items-center gap-3">
+            <span class="font-mono font-bold text-granum-burgundy shrink-0">13:30 – 14:30</span>
+            <span>Вільний обід у закладах-партнерах міста.</span>
+          </div>
+          <div class="p-4 rounded-xl bg-granum-sand border border-granum-border text-xs text-granum-subtleText flex items-center gap-3">
+            <span class="font-mono font-bold text-granum-emeraldScience shrink-0">14:30 – 15:00</span>
+            <span>Перехід до Закарпатської обласної філармонії.</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl hero-velvet-burgundy text-white p-6 sm:p-8 border-2 border-granum-brass/45 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">17:30 – 20:15 • Субота, 3 квітня 2027 • Філармонія</span>
+              <h4 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-1">Урочистий Гала-вечір «GRANUM»</h4>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdf__f3GjSrBJLkyixik3jBCXo6AU310il7Xc4rMPRPX2FQkA/viewform" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full brass-gradient text-granum-darkText text-xs font-bold hover:brightness-110 transition whitespace-nowrap">
+              Реєстрація на Гала-вечір ➜
+            </a>
+          </div>
+          <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-granum-brass/35 text-xs mb-5 inline-block">
+            <span class="text-granum-brassLight font-bold">Дрес-код (обов’язково):</span> Коктейльний або вечірній у палітрі форуму — смарагдовий, бургунді, золото, чорний чи молочний.
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+              <div class="font-mono text-granum-brassLight font-bold mb-1">17:30 – 18:30 • Нагородження та церемонія</div>
+              <p class="text-white/80 leading-relaxed">Урочиста церемонія, відзначення переможців п’яти наукових секцій, подяки партнерам та музична програма у Філармонії.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/25 border border-white/10">
+              <div class="font-mono text-granum-brassLight font-bold mb-1">18:30 – 20:15 • Святковий фуршет</div>
+              <p class="text-white/80 leading-relaxed">Легкі закуски, фінальне спілкування, обмін контактами та урочисте закриття форуму GRANUM.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: STANDARDS & UZHHOROD RESOLUTION ================= -->
+  <section id="standards" class="relative py-16 sm:py-24 border-t border-white/[0.08]" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 100-Point Rubric -->
+        <div class="lg:col-span-6 bento-card bg-granum-cream text-granum-darkText p-7 sm:p-9 border border-granum-brass/35 space-y-5">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-granum-emeraldScience font-bold">[ Регламент і стандарти якості ]</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-granum-burgundy mt-2 leading-tight">100-бальне оцінювання та доброчесність</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-granum-emeraldTint/80 border border-granum-emeraldScience/20">
+              <div class="font-bold text-granum-emeraldScience mb-1.5">Наукові секції (1–5)</div>
+              <p class="text-granum-subtleText leading-relaxed">
+                Новизна (<strong>20</strong>) • Методологія та доказовість (<strong>25</strong>) • Практична цінність (<strong>20</strong>) • Виступ 7 хв (<strong>15</strong>) • Дискусія Q&A (<strong>20</strong>).
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-granum-brass/35">
+              <div class="font-bold text-amber-900 mb-1.5">Project Arena (Журі партнерів)</div>
+              <p class="text-granum-subtleText leading-relaxed">
+                Проблема та цінність (<strong>25</strong>) • Інноваційність (<strong>20</strong>) • Бізнес-модель і бюджет (<strong>20</strong>) • Команда (<strong>15</strong>) • Пітч 4 хв + бліц 3 хв (<strong>20</strong>).
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-950 space-y-1.5">
+            <div class="font-bold text-granum-burgundyCivic flex items-center gap-1.5">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i>
+              <span>Оргкомітет не допускає до участі:</span>
+            </div>
+            <p class="leading-relaxed">
+              Роботи з плагіатом (оригінальність нижче <strong>75%</strong>), неверифіковані тексти, згенеровані ШІ без авторського аналізу, реферативні огляди без методології, псевдонауку та порушення академічної етики.
+            </p>
+          </div>
+        </div>
+
+        <!-- Resolution Wall — INTERACTIVE POMEGRANATE SEEDS CANVAS -->
+        <div class="lg:col-span-6 bento-card burgundy-gradient text-white p-7 sm:p-9 border border-granum-brass/40 shadow-burgundy-glow space-y-5 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">[ Інтерактивне полотно • 2 квітня 2027 ]</span>
+            <span id="unitySeedCounter" class="px-3 py-1 rounded-full bg-white/10 text-[10px] font-mono font-bold text-granum-brassLight">11 / 150</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white leading-tight">Стіна резолюції «Зерна єдності»</h2>
+          <p class="text-xs text-rose-100/85 leading-relaxed">
+            Натисніть на будь-яке зернятко на гранаті, щоб прочитати ідею учасника, або додайте власне зернятко вже зараз.
+          </p>
+
+          <!-- Interactive Pomegranate Canvas Stage -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-6 relative aspect-square max-w-[240px] w-full mx-auto">
+              <!-- Stylized Pomegranate Silhouette Frame -->
+              <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-2xl" aria-hidden="true">
+                <path d="M90 38 L96 22 L105 32 L110 18 L115 32 L124 22 L130 38 Z" fill="#C9A227" opacity="0.9"/>
+                <path d="M110 38 C162 38, 194 78, 192 128 C190 176, 154 206, 110 206 C66 206, 30 176, 28 128 C26 78, 58 38, 110 38 Z" fill="rgba(7,14,11,0.55)" stroke="rgba(229,193,88,0.55)" stroke-width="2"/>
+                <path d="M110 48 C154 48, 182 82, 180 126 C178 168, 148 194, 110 194 C72 194, 42 168, 40 126 C38 82, 66 48, 110 48 Z" fill="none" stroke="rgba(229,193,88,0.18)" stroke-dasharray="4 5"/>
+              </svg>
+              <!-- Dynamic Clickable Seeds Overlay -->
+              <div id="unitySeedsStage" class="absolute inset-0"></div>
+            </div>
+
+            <div class="sm:col-span-6 space-y-3">
+              <div id="unitySeedPreview" class="p-4 rounded-2xl bg-black/30 border border-granum-brass/35 min-h-[104px] flex flex-col justify-center">
+                <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-granum-brassLight font-bold">Олена М. • УжУ</div>
+                <p class="font-serif italic text-base text-white mt-1.5 leading-snug">«Доказова медицина починається зі студентської лабораторії.»</p>
+              </div>
+              <form onsubmit="GranumInnovations.handleAddUnitySeed(event)" class="space-y-2 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input id="seedAuthorName" required maxlength="32" placeholder="Ваше ім’я" class="granum-input-luxury px-3 py-2 rounded-xl text-xs">
+                  <input id="seedAuthorOrg" maxlength="38" placeholder="Університет" class="granum-input-luxury px-3 py-2 rounded-xl text-xs">
+                </div>
+                <input id="seedAuthorIdea" required maxlength="110" placeholder="Ваша коротка ідея для резолюції молоді..." class="granum-input-luxury w-full px-3 py-2 rounded-xl text-xs">
+                <button type="submit" class="w-full py-2.5 rounded-xl brass-gradient text-granum-darkText font-bold uppercase tracking-wider text-[11px] hover:brightness-110 transition cursor-pointer">
+                  Додати своє зернятко
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= INNOVATIVE STUDIO: INSTAGRAM STORIES PNG CARD GENERATOR ================= -->
+      <div id="story-card" class="mt-8 bento-card bg-granum-surface p-7 sm:p-10 border border-granum-brass/30 relative overflow-hidden">
+        <svg class="granum-seed w-7 h-9 top-6 right-7 hidden sm:block" style="--seed-rot:22deg;"><use href="#seed-ruby"/></svg>
+        <svg class="granum-seed w-6 h-8 bottom-6 right-10 hidden lg:block" style="--seed-rot:-26deg;"><use href="#seed-gold"/></svg>
+        <svg class="granum-seed w-6 h-8 top-8 left-[54%] hidden lg:block" style="--seed-rot:-15deg;"><use href="#seed-garnet"/></svg>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">[ • ] Персональний пропуск • Instagram Stories</span>
+              <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-granum-cream mt-2 leading-tight">
+                Персональна картка учасника GRANUM
+              </h2>
+              <p class="text-xs sm:text-sm text-white/65 mt-2.5 leading-relaxed">
+                Оберіть свою роль, секцію та події — отримайте дизайнерський пропуск у форматі 1080×1920 PNG для Instagram Stories із тегом <strong class="text-granum-brassLight">@granum_uzh</strong>.
+              </p>
+            </div>
+
+            <!-- Luxury Interactive Configurator Controls (Zero ugly Safari native dropdowns!) -->
+            <div class="space-y-5 text-xs">
+              <!-- Hidden synced state inputs -->
+              <input id="storyRole" type="hidden" value="speaker">
+              <input id="storySection" type="hidden" value="bios-vitae">
+
+              <!-- 1. Name Input -->
+              <div>
+                <label for="storyName" class="block font-mono uppercase tracking-[0.16em] text-[10px] text-granum-brassLight font-bold mb-2">Ваше ім’я на картці</label>
+                <div class="relative">
+                  <i data-lucide="user" class="w-4 h-4 text-granum-brassLight/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="storyName" type="text" maxlength="26" oninput="GranumInnovations.updateStoryPreview()" placeholder="Наприклад: Олександра Коваль" class="granum-input-luxury w-full h-12 pl-11 pr-4 rounded-2xl text-sm font-medium bg-[#06140F] text-[#FAF6F0] placeholder:text-white/40" autocomplete="off" autocapitalize="words" spellcheck="false" name="story-display-name">
+                </div>
+              </div>
+
+              <!-- 2. Role Selector Pills -->
+              <div>
+                <div class="font-mono uppercase tracking-[0.16em] text-[10px] text-granum-brassLight font-bold mb-2">Ваш формат участі</div>
+                <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Ваш формат участі">
+                  <button type="button" data-story-role="speaker" onclick="GranumInnovations.setStoryRole('speaker')" class="story-pill is-selected px-4 py-3 rounded-2xl text-left font-bold text-xs flex items-center justify-between gap-2 cursor-pointer">
+                    <span>Доповідач із тезами</span>
+                    <span class="w-2 h-2 rounded-full bg-granum-brassLight shrink-0"></span>
+                  </button>
+                  <button type="button" data-story-role="listener" onclick="GranumInnovations.setStoryRole('listener')" class="story-pill px-4 py-3 rounded-2xl text-left font-bold text-xs flex items-center justify-between gap-2 cursor-pointer">
+                    <span>Слухач форуму</span>
+                    <span class="w-2 h-2 rounded-full bg-white/25 shrink-0"></span>
+                  </button>
+                  <button type="button" data-story-role="international" onclick="GranumInnovations.setStoryRole('international')" class="story-pill px-4 py-3 rounded-2xl text-left font-bold text-xs flex items-center justify-between gap-2 cursor-pointer sm:col-span-2">
+                    <span>Міжнародний учасник</span>
+                    <span class="w-2 h-2 rounded-full bg-white/25 shrink-0"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3. Section Color-Jewel Grid -->
+              <div>
+                <div class="font-mono uppercase tracking-[0.16em] text-[10px] text-granum-brassLight font-bold mb-2">Ваш напрям форуму</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Ваш напрям форуму">
+                  <button type="button" data-story-section="bios-vitae" onclick="GranumInnovations.setStorySection('bios-vitae')" class="story-pill is-selected px-3.5 py-3 rounded-2xl text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                      <span class="font-display text-[11px] font-extrabold uppercase tracking-tight">BIOS & VITAE</span>
+                    </div>
+                    <div class="text-[10px] text-white/60 mt-1 truncate">Біологія та медицина</div>
+                  </button>
+                  <button type="button" data-story-section="quantum-code" onclick="GranumInnovations.setStorySection('quantum-code')" class="story-pill px-3.5 py-3 rounded-2xl text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
+                      <span class="font-display text-[11px] font-extrabold uppercase tracking-tight">QUANTUM & CODE</span>
+                    </div>
+                    <div class="text-[10px] text-white/60 mt-1 truncate">Фізика, математика та ІТ</div>
+                  </button>
+                  <button type="button" data-story-section="logos-cultura" onclick="GranumInnovations.setStorySection('logos-cultura')" class="story-pill px-3.5 py-3 rounded-2xl text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                      <span class="font-display text-[11px] font-extrabold uppercase tracking-tight">LOGOS & CULTURA</span>
+                    </div>
+                    <div class="text-[10px] text-white/60 mt-1 truncate">Гуманітарні науки</div>
+                  </button>
+                  <button type="button" data-story-section="civitas-ius" onclick="GranumInnovations.setStorySection('civitas-ius')" class="story-pill px-3.5 py-3 rounded-2xl text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+                      <span class="font-display text-[11px] font-extrabold uppercase tracking-tight">CIVITAS & IUS</span>
+                    </div>
+                    <div class="text-[10px] text-white/60 mt-1 truncate">Право, політика й економіка</div>
+                  </button>
+                  <button type="button" data-story-section="terra-vox" onclick="GranumInnovations.setStorySection('terra-vox')" class="story-pill px-3.5 py-3 rounded-2xl text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0"></span>
+                      <span class="font-display text-[11px] font-extrabold uppercase tracking-tight">TERRA & VOX</span>
+                    </div>
+                    <div class="text-[10px] text-white/60 mt-1 truncate">Туризм і комунікації</div>
+                  </button>
+                  <button type="button" data-story-section="project-arena" onclick="GranumInnovations.setStorySection('project-arena')" class="story-pill px-3.5 py-3 rounded-2xl text-left cursor-pointer">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-granum-brassLight shrink-0"></span>
+                      <span class="font-display text-[11px] font-extrabold uppercase tracking-tight">PROJECT ARENA</span>
+                    </div>
+                    <div class="text-[10px] text-white/60 mt-1 truncate">Стартапи та ініціативи</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4. Events Toggle Pills -->
+              <div>
+                <div class="font-mono uppercase tracking-[0.16em] text-[10px] text-granum-brassLight font-bold mb-2">Події, які плануєте відвідати:</div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <label class="story-pill story-event-pill is-checked inline-flex items-center gap-2 px-4 py-2.5 rounded-full cursor-pointer font-semibold">
+                    <input type="checkbox" name="storyEvent" value="bograch" checked onchange="GranumInnovations.toggleEventPill(this)" class="sr-only">
+                    <span class="story-check-dot w-4 h-4 rounded-full brass-gradient text-granum-darkText flex items-center justify-center text-[10px] font-extrabold">✓</span>
+                    <span>Bograch Night</span>
+                  </label>
+                  <label class="story-pill story-event-pill is-checked inline-flex items-center gap-2 px-4 py-2.5 rounded-full cursor-pointer font-semibold">
+                    <input type="checkbox" name="storyEvent" value="gala" checked onchange="GranumInnovations.toggleEventPill(this)" class="sr-only">
+                    <span class="story-check-dot w-4 h-4 rounded-full brass-gradient text-granum-darkText flex items-center justify-center text-[10px] font-extrabold">✓</span>
+                    <span>Гала-вечір «GRANUM»</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap gap-3">
+              <button type="button" onclick="GranumInnovations.downloadStoryPng()" class="px-7 py-3.5 rounded-full brass-gradient text-granum-darkText text-xs font-display font-bold uppercase tracking-wider shadow-brass-glow hover:brightness-110 transition inline-flex items-center gap-2.5 cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Завантажити для Stories (PNG)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live 9:16 Story Preview -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div id="storyLiveCard" class="w-[260px] sm:w-[290px] aspect-[9/16] rounded-[34px] p-6 border-2 border-granum-brass/50 shadow-2xl flex flex-col justify-between text-center relative overflow-hidden"
+                 style="background: linear-gradient(155deg, #064E3B 0%, #041E16 58%, #070E0B 100%);">
+              <div class="space-y-1 pt-2">
+                <div class="text-[8px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">1–3 КВІТНЯ 2027 • УЖГОРОД</div>
+                <div class="font-display text-2xl font-extrabold tracking-[0.16em] text-white">GRANUM</div>
+                <div class="font-serif italic text-[11px] text-white/70">Різні зерна істин — одна спільна основа</div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-black/45 border border-granum-brass/40 space-y-2.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-granum-burgundyCivic text-granum-brassLight text-[8px] font-mono font-bold uppercase tracking-widest">Одне із 150 зерен • 2027</span>
+                <div id="storyPrevRole" class="text-[9px] font-mono uppercase tracking-wider text-white/70 font-bold">ДОПОВІДАЧ ФОРУМУ</div>
+                <div id="storyPrevName" class="font-display text-base font-extrabold uppercase text-white break-words">ВАШЕ ІМ’Я</div>
+                <div class="w-16 h-px bg-granum-brass/40 mx-auto"></div>
+                <div id="storyPrevSection" class="font-display text-sm font-extrabold uppercase text-granum-brassLight">BIOS & VITAE</div>
+                <div id="storyPrevSub" class="text-[10px] text-white/75">Біологія та медицина</div>
+                <div id="storyPrevEvents" class="flex flex-wrap justify-center gap-1 pt-1"></div>
+              </div>
+
+              <div class="pb-1 space-y-0.5">
+                <div class="font-display text-xs font-extrabold text-white">@granum_uzh</div>
+                <div class="text-[8px] font-mono text-white/55">СНТ УжУ • Міжнародний форум</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: SPEAKERS ANNOUNCEMENT (ZERO PLACEHOLDERS!) ================= -->
+  <section id="speakers" class="relative py-16 sm:py-24 border-t border-white/[0.08]" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bento-card bg-granum-surface p-7 sm:p-12 border border-granum-brass/30 relative overflow-hidden">
+        <svg class="granum-seed w-7 h-9 top-6 right-8 hidden sm:block" style="--seed-rot:-20deg;"><use href="#seed-gold"/></svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">[ • ] Спікери GRANUM 2027</span>
+            <h2 class="font-display text-[1.9rem] sm:text-[2.9rem] font-extrabold uppercase leading-[0.98] text-granum-cream">
+              Анонс спікерів — незабаром
+            </h2>
+            <p class="text-xs sm:text-sm text-white/70 leading-relaxed max-w-xl">
+              Програмний комітет завершує підтвердження запрошених науковців, дипломатів, громадських лідерів і представників бізнесу. Перші імена будуть оголошені в Instagram <strong class="text-granum-brassLight">@granum_uzh</strong>.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" onclick="GranumInnovations.openSpeakerModal()" class="px-6 py-3.5 rounded-full burgundy-gradient text-white text-xs font-display font-bold uppercase tracking-wider border border-granum-brass/40 hover:brightness-110 transition cursor-pointer">
+                Запропонувати спікера
+              </button>
+              <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-granum-cream text-xs font-display font-bold uppercase tracking-wider border border-white/15 transition inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-granum-brassLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>Написати в Instagram</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3 Sleek Mystery Announcement Cards -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-3xl p-5 bg-gradient-to-b from-granum-emeraldScience/45 to-black/40 border border-emerald-400/25 flex flex-col justify-between min-h-[210px]">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold">[ 01 ]</span>
+              <div>
+                <div class="font-display text-sm font-extrabold uppercase text-white">Головний виступ</div>
+                <p class="text-[11px] text-white/65 mt-1.5 leading-relaxed">Відкриття форуму • 1 квітня о 10:45</p>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-granum-brassLight">Оголосимо скоро</span>
+            </div>
+
+            <div class="rounded-3xl p-5 bg-gradient-to-b from-granum-burgundyCivic/50 to-black/40 border border-rose-400/25 flex flex-col justify-between min-h-[210px]">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-rose-300 font-bold">[ 02 ]</span>
+              <div>
+                <div class="font-display text-sm font-extrabold uppercase text-white">Панель «Трикутник змін»</div>
+                <p class="text-[11px] text-white/65 mt-1.5 leading-relaxed">Наука, громадський сектор і бізнес</p>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-granum-brassLight">Оголосимо скоро</span>
+            </div>
+
+            <div class="rounded-3xl p-5 bg-gradient-to-b from-granum-brass/25 to-black/40 border border-granum-brass/35 flex flex-col justify-between min-h-[210px]">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-granum-brassLight font-bold">[ 03 ]</span>
+              <div>
+                <div class="font-display text-sm font-extrabold uppercase text-white">Ментори й журі</div>
+                <p class="text-[11px] text-white/65 mt-1.5 leading-relaxed">П’ять наукових секцій та Project Arena</p>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-granum-brassLight">Оголосимо скоро</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 7: PARTNERS (CLEAN DIRECT INSTAGRAM CONTACT) ================= -->
+  <section id="partners" class="relative py-16 sm:py-24 border-t border-white/[0.08]" data-reveal>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+      <!-- Clean Direct Partnership Bento Card (No public pricing or tiers) -->
+      <div class="bento-card burgundy-gradient text-white p-7 sm:p-12 border border-granum-brass/40 shadow-burgundy-glow relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl space-y-3">
+            <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">[ • ] Співпраця та партнерство</span>
+            <h2 class="font-display text-[1.8rem] sm:text-[2.8rem] font-extrabold uppercase text-granum-cream leading-[0.98]">
+              Партнерам і спонсорам GRANUM
+            </h2>
+            <p class="text-xs sm:text-sm text-rose-100/85 leading-relaxed">
+              Хочете підтримати форум, представити свій бренд або долучитися як інформаційний чи інституційний партнер? Напишіть нам напряму в Instagram — обговоримо індивідуальний формат співпраці.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="inline-flex flex-wrap items-center justify-center gap-2.5 px-5 sm:px-7 py-3.5 sm:py-4 rounded-full bg-granum-obsidian hover:bg-granum-emeraldNight text-granum-cream text-xs sm:text-sm font-display font-bold uppercase tracking-wider border border-granum-brass/50 shadow-2xl transition max-w-full">
+              <svg class="w-4 h-4 text-granum-brassLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Написати в Instagram</span>
+              <span class="text-granum-brassLight font-mono">@granum_uzh</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Cabinets Banner -->
+      <div class="mt-8 bento-card dark-emerald-gradient text-white p-7 sm:p-10 border border-granum-brass/35 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-7">
+          <div class="max-w-2xl">
+            <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">[ Цифрова платформа • Три ролі та Excel ]</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-1.5">Особисті кабінети та єдина база</h3>
+            <p class="text-xs sm:text-sm text-emerald-100/80 mt-2 leading-relaxed">
+              Анкетні дані учасників та запити партнерів формують особисті кабінети та вивантажуються у структурований 5-аркушевий <strong>Excel (.xlsx)</strong> або Google Таблиці.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="cabinet.html" class="px-6 py-3 rounded-full brass-gradient text-granum-darkText text-xs font-bold uppercase tracking-wider hover:brightness-110 transition">Відкрити кабінети</a>
+            <button onclick="openFeedbackModal()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition cursor-pointer">Залишити відгук</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-black/25 border border-white/10">
+            <div class="text-[10px] font-mono text-emerald-300 uppercase font-bold">Роль 1 • Учасник</div>
+            <div class="font-display text-base font-bold text-white mt-1">Кабінет учасника</div>
+            <p class="text-white/75 mt-2 leading-relaxed">Двосторонній цифровий QR-бейдж із програмою, статус тез, редагування анкети, вибір маршруту екскурсії та інтерактивний чекліст.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-black/25 border border-white/10">
+            <div class="text-[10px] font-mono text-rose-300 uppercase font-bold">Роль 2 • Бізнес і фонди</div>
+            <div class="font-display text-base font-bold text-white mt-1">Кабінет партнера</div>
+            <p class="text-white/75 mt-2 leading-relaxed">Фільтрована HR-база талантів (за згодою учасників) з експортом в Excel (.xlsx) та анкета інтеграції у програму й журі.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-black/25 border border-white/10">
+            <div class="text-[10px] font-mono text-granum-brassLight uppercase font-bold">Роль 3 • СНТ УжУ</div>
+            <div class="font-display text-base font-bold text-white mt-1">Панель оргкомітету</div>
+            <p class="text-white/75 mt-2 leading-relaxed">Контроль заявок, реєстрація на локаціях, логістика екскурсій та Bograch Night, експорт і імпорт Excel та синхронізація з Google Таблицями.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venues Notice + FAQ -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bento-card bg-granum-surface p-7 border border-white/10 space-y-4">
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">[ Ужгород • 1–3 квітня 2027 ]</span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold uppercase text-granum-cream leading-tight">Локації в історичному центрі Ужгорода</h3>
+          <p class="text-xs sm:text-sm text-white/70 leading-relaxed">
+            Точний перелік і мапу локацій для відкриття, п’яти секцій, Bograch Night і Гала-вечора оргкомітет оголосить найближчим часом у наших соцмережах <strong class="text-granum-brassLight">@granum_uzh</strong> та в особистому кабінеті.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full burgundy-gradient text-white text-xs font-bold border border-granum-brass/35">
+              <svg class="w-4 h-4 text-granum-brassLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Стежити в Instagram</span>
+            </a>
+            <a data-social="threads" href="https://www.threads.com/@granum_uzh?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.08] text-white text-xs font-bold border border-white/15">
+              <i data-lucide="at-sign" class="w-4 h-4 text-emerald-300"></i>
+              <span>Анонси в Threads</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3">
+          <div class="mb-3">
+            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">[ Відповіді на запитання ]</span>
+            <h3 class="font-display text-2xl font-extrabold uppercase text-granum-cream mt-1">Часті запитання</h3>
+          </div>
+
+          <div class="faq-item open rounded-2xl bg-granum-surface border border-white/10">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-bold text-sm text-granum-cream">Хто може взяти участь у форумі GRANUM?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-granum-brassLight transition-transform duration-300 shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <div class="px-5 pb-4 text-xs sm:text-sm text-white/75 leading-relaxed">
+                  Студенти, аспіранти, молоді дослідники та громадські активісти з УжУ, будь-яких університетів України, а також закордонних університетів-партнерів (Вірменія, Румунія, Словаччина, Угорщина, Чехія). Ви можете долучитися як доповідач із тезами, учасник Project Arena або слухач.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-granum-surface border border-white/10">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-bold text-sm text-granum-cream">Який дрес-код передбачено на три дні форуму?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-granum-brassLight transition-transform duration-300 shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <div class="px-5 pb-4 text-xs sm:text-sm text-white/75 leading-relaxed">
+                  <strong class="text-white">День 1 та ранок Дня 2:</strong> Smart Casual або діловий стиль. <strong class="text-white">Вечір Дня 2 (GRANUM Bograch Night):</strong> зручний теплий повсякденний одяг для відпочинку на свіжому повітрі. <strong class="text-white">Вечір Дня 3 (Гала-вечір «GRANUM»):</strong> коктейльний або вечірній дрес-код у палітрі форуму — смарагдовий, бургунді, чорний, молочний чи золото.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-granum-surface border border-white/10">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+              <span class="font-bold text-sm text-granum-cream">Чи отримують учасники сертифікати та публікацію тез?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-granum-brassLight transition-transform duration-300 shrink-0"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <div class="px-5 pb-4 text-xs sm:text-sm text-white/75 leading-relaxed">
+                  Так. Кожен учасник отримує офіційний сертифікат участі у форумі GRANUM, а схвалені тези публікуються в електронному науковому збірнику.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= EDITORIAL FOOTER ================= -->
+  <footer class="bg-[#040A08] text-granum-cream/80 border-t border-granum-brass/25 py-14">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="logo-icon.svg" alt="GRANUM" class="w-10 h-10">
+            <div>
+              <div class="font-display text-xl font-extrabold tracking-[0.18em] text-white">GRANUM</div>
+              <div class="text-xs text-granum-brassLight italic font-serif">Різні зерна істин — одна спільна основа</div>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 max-w-md leading-relaxed">
+            Організатор: Студентське наукове товариство (СНТ) УжУ. Дати проведення: 1–3 квітня 2027 року, м. Ужгород.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a data-social="instagram" href="https://www.instagram.com/granum_uzh?lqvp=MXJ0N2d5NnJucG5q" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-granum-brass/35 text-xs font-semibold text-white">
+              <svg class="w-3.5 h-3.5 text-granum-brassLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span data-social-handle>@granum_uzh</span>
+            </a>
+            <a data-social="threads" href="https://www.threads.com/@granum_uzh?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="social-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-white">
+              <i data-lucide="at-sign" class="w-3.5 h-3.5 text-emerald-300"></i>
+              <span data-social-handle>@granum_uzh</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-bold tracking-[0.2em] text-granum-brassLight uppercase mb-4">Напрями (5 + 1)</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="bios-vitae.html" class="hover:text-granum-brassLight transition">1. BIOS & VITAE</a></li>
+            <li><a href="quantum-code.html" class="hover:text-granum-brassLight transition">2. QUANTUM & CODE</a></li>
+            <li><a href="logos-cultura.html" class="hover:text-granum-brassLight transition">3. LOGOS & CULTURA</a></li>
+            <li><a href="civitas-ius.html" class="hover:text-granum-brassLight transition">4. CIVITAS & IUS</a></li>
+            <li><a href="terra-vox.html" class="hover:text-granum-brassLight transition">5. TERRA & VOX</a></li>
+            <li><a href="project-arena.html" class="hover:text-granum-brassLight transition">PROJECT ARENA</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-bold tracking-[0.2em] text-granum-brassLight uppercase mb-4">Навігація</h4>
+          <ul class="space-y-2 text-xs text-white/70">
+            <li><a href="cabinet.html" class="text-granum-brassLight font-bold hover:text-white transition">Особистий кабінет</a></li>
+            <li><a href="#program" class="hover:text-granum-brassLight transition">Програма 1–3 квітня</a></li>
+            <li><a href="#registrations" class="hover:text-granum-brassLight transition">Реєстрація на події</a></li>
+            <li><a href="#partners" class="hover:text-granum-brassLight transition">Партнерам і спонсорам</a></li>
+            <li><a href="logo-preview.html" class="hover:text-granum-brassLight transition">Брендбук і логотип</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/45">
+        <div>© 2027 GRANUM • Студентське наукове товариство УжУ. Усі права захищено.</div>
+        <div class="font-serif italic text-granum-brassLight/85">«Різні зерна істин — одна спільна основа»</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified GRANUM Scripts -->
+  <script src="assets/granum-config.js?v=20261220v16"></script>
+  <script src="assets/granum-cloud.js?v=20261220v16"></script>
+  <script src="assets/granum-db.js?v=20261220v16"></script>
+  <script src="assets/granum-i18n.js?v=20261220v16"></script>
+  <script src="assets/granum.js?v=20261220v16"></script>
+  <script src="assets/granum-innovations.js?v=20261220v16"></script>
+</body>
+</html>

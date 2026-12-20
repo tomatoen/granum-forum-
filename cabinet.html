@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRANUM">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Особистий кабінет та Excel-база | Форум GRANUM (СНТ УжУ)</title>
+  <meta name="description" content="Вхід та реєстрація для учасників, партнерів і адміністраторів форуму GRANUM (СНТ УжУ).">
+  <meta name="theme-color" content="#041610">
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Особистий кабінет GRANUM | СНТ УжУ">
+  <meta property="og:description" content="Вхід та реєстрація для учасників, партнерів і адміністраторів форуму GRANUM (СНТ УжУ).">
+  <meta property="og:image" content="https://granumforum.netlify.app/assets/og-granum.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://granumforum.netlify.app/assets/og-granum.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- SheetJS for real .xlsx Excel Export & Import -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            granum: {
+              obsidian: '#070E0B', surface: '#0E1915',
+              emeraldNight: '#041610', emerald: '#072C21', emeraldScience: '#064E3B', emeraldRich: '#0F5132', emeraldTint: '#E4EFE9',
+              burgundyDark: '#2D0711', burgundy: '#500E1E', burgundyCivic: '#6B0F1A', burgundyVivid: '#800020',
+              brass: '#C9A227', brassLight: '#E5C158', cream: '#FAF6F0', sand: '#F3EDE2', border: '#E1D6C2', darkText: '#1E0A10', subtleText: '#5A4A4F'
+            }
+          },
+          fontFamily: { display: ['"Unbounded"', '"Plus Jakarta Sans"', 'sans-serif'], logo: ['"Cinzel"', 'serif'], serif: ['"Cormorant Garamond"', 'serif'], sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          boxShadow: {
+            'granum': '0 14px 36px -8px rgba(45, 7, 17, 0.08)',
+            'burgundy-glow': '0 8px 28px rgba(128, 0, 32, 0.38)',
+            'emerald-glow': '0 8px 28px rgba(6, 78, 59, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/granum.css?v=20261220v16">
+</head>
+<body class="granum-editorial min-h-screen flex flex-col selection:bg-granum-burgundyCivic selection:text-white">
+
+  <!-- Minimal Unified Editorial Header -->
+  <header class="bg-granum-obsidian border-b border-white/[0.08]">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <img src="logo-icon.svg" alt="GRANUM" class="w-8 h-8">
+        <div>
+          <div class="font-display text-sm font-extrabold tracking-[0.14em] text-granum-cream leading-none">GRANUM</div>
+          <div class="text-[9px] font-mono text-granum-brassLight uppercase tracking-[0.16em] mt-0.5">Кабінет • СНТ УжУ</div>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-5 text-[11px] font-mono uppercase tracking-wider text-white/65 whitespace-nowrap">
+        <a href="index.html" class="hover:text-granum-brassLight transition flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Головна форуму
+        </a>
+        <a href="bios-vitae.html" class="hover:text-emerald-300 transition">BIOS</a>
+        <a href="quantum-code.html" class="hover:text-blue-300 transition">QUANTUM</a>
+        <a href="logos-cultura.html" class="hover:text-rose-300 transition">LOGOS</a>
+        <a href="civitas-ius.html" class="hover:text-purple-300 transition">CIVITAS</a>
+        <a href="terra-vox.html" class="hover:text-teal-300 transition">TERRA</a>
+        <a href="project-arena.html" class="hover:text-granum-brassLight transition">ARENA</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <div data-granum-lang-switch data-no-i18n class="inline-flex items-center rounded-full bg-white/[0.08] border border-granum-brass/35 p-0.5 shrink-0 text-[10px] font-mono font-bold select-none" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="uk" onclick="GranumI18n.setLang('uk')" class="px-2 py-1 rounded-full transition cursor-pointer leading-none">UA</button>
+          <button type="button" data-lang-btn="en" onclick="GranumI18n.setLang('en')" class="px-2 py-1 rounded-full transition cursor-pointer leading-none">EN</button>
+        </div>
+        <button onclick="openFeedbackModal()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-semibold border border-white/15 transition cursor-pointer">
+          <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-granum-brassLight"></i>
+          <span>Залишити відгук</span>
+        </button>
+        <div id="headerLogoutSlot"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Cabinet Root -->
+  <main id="cabinetApp" class="flex-1 w-full"></main>
+
+  <!-- Footer -->
+  <footer class="bg-[#03120D] text-white/55 py-8 border-t border-granum-brass/30 text-xs mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© 2027 GRANUM • СНТ УжУ • Система кабінетів та Excel-обліку</div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-granum-brassLight hover:underline">← Головна</a>
+        <a href="logo-preview.html" class="hover:text-white transition">Брендкіт</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Registration Modal (Protected by Committee Invite Code) -->
+  <div id="adminRegModal" class="fixed inset-0 z-50 bg-[#03120D]/85 modal-backdrop hidden flex items-center justify-center p-4 modal-sheet-container" onclick="if(event.target===this) closeAdminRegModal()">
+    <div class="bg-[#FAF6F0] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-granum-brass/60 max-h-[92vh] overflow-y-auto modal-sheet">
+      <div class="flex items-start justify-between pb-4 border-b border-granum-border">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-amber-800 font-bold">СНТ УжУ • Закрита реєстрація</span>
+          <h3 class="font-granum text-2xl sm:text-3xl font-bold text-granum-burgundy">Реєстрація адміністратора</h3>
+        </div>
+        <button type="button" onclick="closeAdminRegModal()" class="w-9 h-9 rounded-full hover:bg-granum-sand flex items-center justify-center text-granum-subtleText">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminRegSubmit(event)" class="mt-4 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-bold text-granum-burgundy mb-1">Прізвище та ім'я *</label>
+          <input id="admRegName" type="text" required placeholder="Іванна Коваль" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
+        </div>
+        <div>
+          <label class="block font-bold text-granum-burgundy mb-1">Посада в оргкомітеті *</label>
+          <input id="admRegPos" type="text" required placeholder="Координаторка програми / СНТ УжУ" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-granum-burgundy mb-1">Робочий Email *</label>
+            <input id="admRegEmail" type="email" required placeholder="name@granum.uzhnu.ua" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
+          </div>
+          <div>
+            <label class="block font-bold text-granum-burgundy mb-1">Пароль (мін. 6 символів) *</label>
+            <input id="admRegPass" type="password" required minlength="6" placeholder="Надійний пароль" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-granum-burgundy mb-1">Секретний інвайт-код оргкомітету СНТ УжУ *</label>
+          <input id="admRegInvite" type="password" required placeholder="Введіть код доступу оргкомітету" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-granum-brass/60 focus:outline-none focus:border-granum-burgundy font-mono">
+        </div>
+        <div id="admRegError" class="hidden p-3 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 font-semibold"></div>
+        <div class="pt-3 border-t border-granum-border flex justify-end gap-2">
+          <button type="button" onclick="closeAdminRegModal()" class="px-4 py-2.5 rounded-xl text-granum-subtleText font-semibold">Скасувати</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full brass-gradient text-[#1E0A10] font-bold hover:opacity-95 transition">
+            Створити акаунт адміна
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/granum-config.js?v=20261220v16"></script>
+  <script src="assets/granum-cloud.js?v=20261220v16"></script>
+  <script src="assets/granum-db.js?v=20261220v16"></script>
+  <script src="assets/granum-excel.js?v=20261220v16"></script>
+  <script src="assets/granum-i18n.js?v=20261220v16"></script>
+  <script src="assets/granum.js?v=20261220v16"></script>
+  <script>
+    /* ==========================================================================
+       CABINET APPLICATION (Participant, Partner, Admin Role Views)
+       ========================================================================== */
+    let activeAdminTab = 'participants';
+    let adminSearch = '';
+    let adminSectionFilter = 'all';
+    let partnerTalentSearch = '';
+    let partnerTalentSection = 'all';
+
+    function generateQrSvg(seed) {
+      let hash = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const size = 9;
+      let cells = '';
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const isCorner = (x < 3 && y < 3) || (x >= size - 3 && y < 3) || (x < 3 && y >= size - 3);
+          const bit = ((hash >>> ((x * 7 + y * 13) % 31)) & 1) === 1;
+          if (isCorner || bit) {
+            const fill = isCorner ? '#064E3B' : '#1E0A10';
+            cells += `<rect x="${x * 8 + 4}" y="${y * 8 + 4}" width="6.5" height="6.5" rx="1.2" fill="${fill}"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 80 80" class="w-20 h-20 bg-white rounded-xl p-1 border border-[#E1D6C2] shrink-0">${cells}</svg>`;
+    }
+
+    function renderCabinet() {
+      const root = document.getElementById('cabinetApp');
+      const logoutSlot = document.getElementById('headerLogoutSlot');
+      const cur = GranumDB.getCurrentUser();
+
+      if (!cur) {
+        logoutSlot.innerHTML = '';
+        renderAuthScreen(root);
+      } else {
+        logoutSlot.innerHTML = `
+          <button onclick="doLogout()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-950/80 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-500/40 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Вийти</span>
+          </button>`;
+
+        if (cur.role === 'participant') renderParticipantView(root, cur.data);
+        else if (cur.role === 'partner') renderPartnerView(root, cur.data);
+        else if (cur.role === 'admin') renderAdminView(root, cur.data);
+      }
+      renderHeaderAuthSlot();
+      if (window.GranumI18n && window.GranumI18n.getLang() === 'en') {
+        window.GranumI18n.apply();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    /* ================= 1. SECURE AUTH & REGISTRATION SCREEN ================= */
+    function renderAuthScreen(root) {
+      root.innerHTML = `
+        <section class="hero-velvet text-white py-12 sm:py-16 border-b-2 border-granum-brass/35">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+              <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-granum-brassLight font-bold">
+                Захищений доступ • Учасники • Партнери • Адміністратори
+              </span>
+              <h1 class="font-granum text-4xl sm:text-5xl font-bold text-white mt-2">
+                Особистий кабінет GRANUM
+              </h1>
+              <p class="text-sm text-white/75 mt-2 leading-relaxed">
+                Увійдіть за допомогою вашої електронної пошти та пароля або створіть новий обліковий запис для відповідної ролі.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Unified Email + Password Login Form (Participant / Partner / Admin) -->
+              <div class="lg:col-span-5 bg-[#FAF6F0] text-[#1E0A10] rounded-3xl p-6 sm:p-8 border-2 border-granum-brass/50 shadow-2xl">
+                <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-granum-emeraldScience font-bold mb-1">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>Авторизація</span>
+                </div>
+                <h2 class="font-granum text-3xl font-bold text-granum-burgundy mb-1">Вхід за поштою і паролем</h2>
+                <p class="text-xs text-granum-subtleText mb-5">Система автоматично відкриє кабінет вашої ролі: Учасника, Партнера або Адміністратора СНТ УжУ.</p>
+
+                <form onsubmit="handleCabinetLogin(event)" class="space-y-4 text-xs">
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Електронна пошта (Email) *</label>
+                    <input id="loginEmail" type="email" required autocomplete="email" placeholder="name@uzhnu.edu.ua" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Пароль *</label>
+                    <div class="relative">
+                      <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Введіть ваш пароль" class="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
+                      <button type="button" onclick="toggleLoginPassword()" aria-label="Показати пароль" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-granum-subtleText hover:text-granum-burgundy">
+                        <i id="loginEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="loginError" class="hidden p-3 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 font-semibold"></div>
+                  <button type="submit" class="w-full py-3 rounded-full burgundy-gradient text-white text-sm font-bold shadow-burgundy-glow border border-granum-brass/40 hover:opacity-95 transition flex items-center justify-center gap-2">
+                    <span>Увійти в кабінет</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-granum-brassLight"></i>
+                  </button>
+                </form>
+
+                <div class="mt-5 pt-4 border-t border-granum-border text-[11px] text-granum-subtleText flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-granum-emeraldScience shrink-0"></i>
+                  <span>Вхід для всіх ролей здійснюється виключно через підтверджену реєстрацію або пошту й пароль.</span>
+                </div>
+              </div>
+
+              <!-- 3 Strict Registration Pathways -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">
+                  Ще не маєте кабінету? Оберіть тип реєстрації:
+                </div>
+
+                <!-- Register Role 1: Participant -->
+                <div class="p-5 rounded-2xl bg-white/[0.06] border border-emerald-400/35 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono uppercase font-bold">Учасник форуму</span>
+                    <h3 class="font-granum text-2xl font-bold text-white mt-1">Студент / Аспірант / Дослідник / Активіст</h3>
+                    <p class="text-xs text-white/70 mt-1">Заповніть анкету учасника (трек, секція, тези, екскурсія Дня 3) — миттєво отримаєте цифровий QR-бейдж та доступ до особистого кабінету.</p>
+                  </div>
+                  <button onclick="openRegistrationModal(null, null, true)" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold whitespace-nowrap transition shrink-0">
+                    Зареєструватися ➜
+                  </button>
+                </div>
+
+                <!-- Register Role 2: Partner -->
+                <div class="p-5 rounded-2xl bg-white/[0.06] border border-rose-400/35 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 text-[10px] font-mono uppercase font-bold">Партнер / Спонсор</span>
+                    <h3 class="font-granum text-2xl font-bold text-white mt-1">Компанія / Фонд / Гастро- або Інституційний партнер</h3>
+                    <p class="text-xs text-white/70 mt-1">Створіть кабінет партнера для доступу до HR-бази талантів (із вивантаженням в Excel), подачі теми воркшопу та номінацій «GRANUM».</p>
+                  </div>
+                  <button onclick="openPartnerModal()" class="px-5 py-2.5 rounded-full burgundy-gradient text-white text-xs font-bold border border-rose-300/40 whitespace-nowrap transition shrink-0">
+                    Реєстрація партнера ➜
+                  </button>
+                </div>
+
+                <!-- Register Role 3: Admin (Protected by Committee Invite Code) -->
+                <div class="p-5 rounded-2xl bg-gradient-to-r from-[#C9A227]/15 via-white/[0.06] to-[#064E3B]/25 border border-granum-brass/55 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-granum-brass text-[#1E0A10] text-[10px] font-mono uppercase font-bold">Адміністратор СНТ УжУ</span>
+                    <h3 class="font-granum text-2xl font-bold text-granum-brassLight mt-1">Оргкомітет форуму GRANUM</h3>
+                    <p class="text-xs text-white/75 mt-1">Реєстрація нового члена оргкомітету вимагає секретного інвайт-коду СНТ УжУ. Існуючі адміністратори входять через форму пошти й пароля ліворуч.</p>
+                  </div>
+                  <button onclick="openAdminRegModal()" class="px-5 py-2.5 rounded-full brass-gradient text-[#1E0A10] text-xs font-bold whitespace-nowrap transition shrink-0">
+                    Реєстрація адміна ➜
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* ================= 2. PARTICIPANT CABINET ================= */
+    function renderParticipantView(root, u) {
+      const esc = GranumDB.escapeHtml;
+      const L = GranumDB.LABELS;
+      const statusBadge = {
+        approved: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        pending: 'bg-amber-100 text-amber-900 border-amber-300',
+        rejected: 'bg-rose-100 text-rose-900 border-rose-300'
+      }[u.status] || 'bg-amber-100 text-amber-900';
+
+      const ch = u.checklist || {};
+
+      root.innerHTML = `
+        <section class="hero-velvet text-white py-10 border-b-2 border-granum-brass/35">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono uppercase font-bold">Кабінет Учасника</span>
+                <span class="font-mono text-xs text-granum-brassLight font-bold">${esc(u.badgeCode)}</span>
+              </div>
+              <h1 class="font-granum text-3xl sm:text-5xl font-bold text-white mt-1">Вітаємо, ${esc(u.name)}!</h1>
+              <p class="text-xs sm:text-sm text-white/75 mt-1">${esc(u.university)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-2 rounded-full border text-xs font-bold ${statusBadge}">
+                Статус: ${esc(L.participantStatus[u.status])}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- Left Column: Flippable 2-Sided Digital Badge + Checklist -->
+          <div class="lg:col-span-5 space-y-6">
+
+            <!-- 2-Sided Digital Badge -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-granum text-2xl font-bold text-granum-burgundy">Цифровий QR-бейдж</h2>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="document.getElementById('digitalBadgeCard').classList.toggle('is-flipped')" class="px-3 py-1.5 rounded-xl bg-granum-emeraldTint text-granum-emeraldScience text-xs font-bold hover:bg-granum-emeraldScience hover:text-white transition flex items-center gap-1.5">
+                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                    <span>Зворот</span>
+                  </button>
+                  <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-granum-sand text-granum-burgundy text-xs font-bold hover:bg-granum-burgundy hover:text-white transition flex items-center gap-1.5">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span>PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="printableBadgeArea" class="badge-flip-scene">
+                <div id="digitalBadgeCard" class="badge-flip-card">
+                  <!-- FRONT -->
+                  <div class="badge-face rounded-3xl dark-emerald-gradient text-white p-6 border-2 border-granum-brass/60 shadow-2xl">
+                    <div class="flex items-center justify-between pb-4 border-b border-white/15">
+                      <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                        <img src="logo-icon.svg" alt="GRANUM" class="w-9 h-9">
+                        <div>
+                          <div class="font-logo text-base font-bold tracking-[0.2em]">GRANUM</div>
+                          <div class="text-[9px] font-mono text-granum-brassLight uppercase">1–3.04.2027 • СНТ УжУ</div>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full bg-granum-burgundyCivic text-white text-[10px] font-mono font-bold">${esc(u.badgeCode)}</span>
+                    </div>
+
+                    <div class="py-5 flex items-center justify-between gap-4">
+                      <div class="min-w-0">
+                        <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-300">${esc(L.roleTypes[u.roleType])}</div>
+                        <div class="font-granum text-3xl font-bold text-white leading-tight mt-0.5 truncate">${esc(u.name)}</div>
+                        <div class="text-xs text-white/70 mt-1">${esc(u.university)}</div>
+                      </div>
+                      ${generateQrSvg(u.badgeCode + u.email)}
+                    </div>
+
+                    <div class="pt-4 border-t border-white/15 grid grid-cols-2 gap-3 text-[11px]">
+                      <div class="p-2.5 rounded-xl bg-white/[0.07]">
+                        <div class="text-white/50 text-[9px] font-mono uppercase">Трек Дня 1</div>
+                        <div class="font-bold text-granum-brassLight mt-0.5">${u.track === 'science-lab' ? 'Science Lab' : 'Civic Hub'}</div>
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-white/[0.07]">
+                        <div class="text-white/50 text-[9px] font-mono uppercase">Секція Дня 2</div>
+                        <div class="font-bold text-emerald-200 mt-0.5">${esc(L.sectionShort[u.section])}</div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between text-[10px] text-white/65">
+                      <span>Check-in: <strong class="${u.checkedIn ? 'text-emerald-300' : 'text-amber-300'}">${u.checkedIn ? 'Пройдено ✓' : 'На реєстрації'}</strong></span>
+                      <span>Мерч-пак: <strong class="${u.merchIssued ? 'text-emerald-300' : 'text-amber-300'}">${u.merchIssued ? 'Отримано ✓' : 'Очікує видачі'}</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- BACK (Program on Back of Badge) -->
+                  <div class="badge-face badge-face-back rounded-3xl burgundy-gradient text-white p-6 border-2 border-granum-brass/60 shadow-2xl flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between pb-3 border-b border-white/15">
+                        <span class="font-logo text-sm font-bold tracking-[0.2em] text-granum-brassLight">ПРОГРАМА 3 ДНІВ</span>
+                        <span class="text-[10px] font-mono text-white/60">Ужгород</span>
+                      </div>
+                      <div class="mt-3 space-y-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-xl bg-white/10">
+                          <div class="font-bold text-granum-brassLight">Четвер • м. Ужгород (локація уточнюється)</div>
+                          <div class="text-white/80">09:00 Реєстрація • 10:00 Відкриття • 15:20 Треки • 19:00 Наша Файта</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/10">
+                          <div class="font-bold text-emerald-300">П'ятниця • 5 секцій + Project Arena + Бограч</div>
+                          <div class="text-white/80">09:30 Секція ${esc(L.sectionShort[u.section])} • 17:00 Bograch Night</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/10">
+                          <div class="font-bold text-rose-200">Субота • Екскурсії Ужгородом + Гала-вечір</div>
+                          <div class="text-white/80">10:00 Екскурсія • 17:30 Гала-вечір «GRANUM» (Cocktail)</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-[10px] italic font-serif text-white/75 text-center pt-2">
+                      «Різні зерна істин — одна спільна основа»
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Readiness Checklist -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-granum-border shadow-granum">
+              <h3 class="font-granum text-2xl font-bold text-granum-burgundy mb-1">Чекліст учасника</h3>
+              <p class="text-xs text-granum-subtleText mb-4">Відмічайте готовність — зберігається автоматично</p>
+              <div class="space-y-2.5 text-xs">
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-granum-cream border border-granum-border cursor-pointer">
+                  <input type="checkbox" ${ch.theses ? 'checked' : ''} onchange="toggleParticipantCheck('${u.id}', 'theses', this.checked)" class="w-4 h-4 accent-[#064E3B]">
+                  <span>Підготувати презентацію (7 хв) / тези для секції <strong>${esc(L.sectionShort[u.section])}</strong></span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-granum-cream border border-granum-border cursor-pointer">
+                  <input type="checkbox" ${ch.bograch ? 'checked' : ''} onchange="toggleParticipantCheck('${u.id}', 'bograch', this.checked)" class="w-4 h-4 accent-[#064E3B]">
+                  <span>Зручний casual-одяг на <strong>GRANUM Bograch Night</strong> у затишних альтанках на свіжому повітрі</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-granum-cream border border-granum-border cursor-pointer">
+                  <input type="checkbox" ${ch.dresscode ? 'checked' : ''} onchange="toggleParticipantCheck('${u.id}', 'dresscode', this.checked)" class="w-4 h-4 accent-[#6B0F1A]">
+                  <span>Вечірній образ <strong>Cocktail / Black Tie</strong> для Гала-вечора «GRANUM» (смарагд, бургунді, чорний, золото)</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl bg-granum-cream border border-granum-border cursor-pointer">
+                  <input type="checkbox" ${ch.hotel ? 'checked' : ''} onchange="toggleParticipantCheck('${u.id}', 'hotel', this.checked)" class="w-4 h-4 accent-[#C9A227]">
+                  <span>Уточнити логістику / квитки до Ужгорода</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Edit Registration Profile + Feedback CTA -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-granum-border shadow-granum">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-granum-border mb-5">
+                <div>
+                  <h2 class="font-granum text-2xl sm:text-3xl font-bold text-granum-burgundy">Моя анкета учасника</h2>
+                  <p class="text-xs text-granum-subtleText">Ви можете оновити тему доповіді, маршрут екскурсії або побажання</p>
+                </div>
+                <a href="${esc(u.section)}.html" class="px-3.5 py-2 rounded-xl bg-granum-emeraldTint text-granum-emeraldScience text-xs font-bold hover:bg-granum-emeraldScience hover:text-white transition">
+                  Сторінка моєї секції ➜
+                </a>
+              </div>
+
+              <form onsubmit="saveParticipantProfile(event, '${u.id}')" class="space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">ПІБ</label>
+                    <input id="pEditName" type="text" required value="${esc(u.name)}" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+                  </div>
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Телефон / Telegram</label>
+                    <input id="pEditPhone" type="text" value="${esc(u.phone)}" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-granum-burgundy mb-1">ЗВО / Факультет</label>
+                  <input id="pEditUni" type="text" value="${esc(u.university)}" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Трек Дня 1</label>
+                    <select id="pEditTrack" class="w-full px-3 py-2.5 rounded-xl bg-granum-cream border border-granum-border font-semibold">
+                      <option value="science-lab" ${u.track === 'science-lab' ? 'selected' : ''}>Трек 1: Science Lab (Наука)</option>
+                      <option value="civic-hub" ${u.track === 'civic-hub' ? 'selected' : ''}>Трек 2: Civic & Leadership Hub</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Секція Дня 2</label>
+                    <select id="pEditSection" class="w-full px-3 py-2.5 rounded-xl bg-granum-cream border border-granum-border font-semibold">
+                      ${Object.keys(L.sections).map(k => `<option value="${k}" ${u.section === k ? 'selected' : ''}>${L.sections[k]}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block font-bold text-granum-burgundy mb-1">Тема доповіді / тез / проєкту</label>
+                  <input id="pEditTopic" type="text" value="${esc(u.topic)}" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Екскурсійний маршрут Дня 3</label>
+                    <select id="pEditExcursion" class="w-full px-3 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+                      ${Object.keys(L.excursions).map(k => `<option value="${k}" ${u.excursion === k ? 'selected' : ''}>${L.excursions[k]}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-granum-burgundy mb-1">Побажання по харчуванню</label>
+                    <input id="pEditDietary" type="text" value="${esc(u.dietary)}" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-granum-sand/60 border border-granum-border">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="pEditBograch" type="checkbox" ${u.bograch ? 'checked' : ''} class="w-4 h-4 accent-[#064E3B]">
+                    <span class="font-semibold text-granum-burgundy">Беру участь у Bograch Night</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="pEditHR" type="checkbox" ${u.consentHR ? 'checked' : ''} class="w-4 h-4 accent-[#6B0F1A]">
+                    <span class="font-semibold text-granum-burgundy">Дозволити HR-партнерам бачити мій профіль</span>
+                  </label>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                  <button type="submit" class="px-6 py-2.5 rounded-full burgundy-gradient text-white font-bold shadow-burgundy-glow hover:opacity-95 transition">
+                    Зберегти зміни в анкеті
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div class="rounded-3xl dark-emerald-gradient text-white p-6 border border-granum-brass/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+              <div>
+                <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-brassLight font-bold">Зворотний зв’язок</div>
+                <h3 class="font-granum text-2xl font-bold mt-0.5">Відгук про програму GRANUM</h3>
+                <p class="text-xs text-emerald-100/80 mt-1">Ваша оцінка програми та побажання автоматично зберігаються у загальну базу форуму.</p>
+              </div>
+              <button onclick="openFeedbackModal()" class="px-5 py-2.5 rounded-full brass-gradient text-[#1E0A10] text-xs font-bold whitespace-nowrap shrink-0">
+                Заповнити анкету ➜
+              </button>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    /* ================= 3. PARTNER CABINET ================= */
+    function renderPartnerView(root, p) {
+      const esc = GranumDB.escapeHtml;
+      const L = GranumDB.LABELS;
+      const db = GranumDB.load();
+      const consented = db.participants.filter(u => {
+        if (!u.consentHR) return false;
+        if (partnerTalentSection !== 'all' && u.section !== partnerTalentSection) return false;
+        if (partnerTalentSearch) {
+          const q = partnerTalentSearch.toLowerCase();
+          return (u.name + ' ' + u.university + ' ' + u.topic).toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const statusCls = {
+        confirmed: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        negotiating: 'bg-amber-100 text-amber-900 border-amber-300',
+        new: 'bg-rose-100 text-rose-900 border-rose-300'
+      }[p.status] || 'bg-amber-100 text-amber-900';
+
+      root.innerHTML = `
+        <section class="hero-velvet-burgundy text-white py-10 border-b-2 border-granum-brass/40">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-[10px] font-mono uppercase font-bold">Кабінет Партнера</span>
+                <span class="text-xs font-mono text-granum-brassLight font-bold">${esc(L.partnerTiers[p.tier])}</span>
+              </div>
+              <h1 class="font-granum text-3xl sm:text-5xl font-bold text-white mt-1">${esc(p.orgName)}</h1>
+              <p class="text-xs sm:text-sm text-white/75 mt-1">Контактна особа: ${esc(p.contactName)} • ${esc(p.email)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3.5 py-2 rounded-full border text-xs font-bold ${statusCls}">
+                Статус: ${esc(L.partnerStatus[p.status])}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+          <!-- HR Talent Pool Card -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-granum-border shadow-granum">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-granum-border">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-granum-emeraldScience font-bold">HR-інструмент партнера</span>
+                <h2 class="font-granum text-2xl sm:text-3xl font-bold text-granum-burgundy mt-0.5">База талантів GRANUM (${consented.length})</h2>
+                <p class="text-xs text-granum-subtleText">Лише учасники, які надали явну згоду на передачу контактів компаніям-партнерам</p>
+              </div>
+              <button onclick="GranumExcel.exportParticipantsExcel(true)" class="px-5 py-2.5 rounded-full dark-emerald-gradient text-white text-xs font-bold shadow-emerald-glow border border-granum-brass/40 hover:opacity-95 transition flex items-center gap-2 self-start">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-granum-brassLight"></i>
+                <span>Завантажити HR-базу (.xlsx)</span>
+              </button>
+            </div>
+
+            <div class="mt-4 flex flex-col sm:flex-row gap-3">
+              <input type="text" value="${esc(partnerTalentSearch)}" oninput="partnerTalentSearch=this.value; renderCabinet()" placeholder="Пошук за іменем, ЗВО або темою дослідження..." class="flex-1 px-4 py-2.5 rounded-xl bg-granum-cream border border-granum-border text-xs">
+              <select onchange="partnerTalentSection=this.value; renderCabinet()" class="px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border text-xs font-semibold">
+                <option value="all" ${partnerTalentSection === 'all' ? 'selected' : ''}>Усі секції</option>
+                ${Object.keys(L.sections).map(k => `<option value="${k}" ${partnerTalentSection === k ? 'selected' : ''}>${L.sectionShort[k]}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="granum-table-wrap mt-5">
+              <table class="w-full text-left text-xs min-w-[680px]">
+                <thead>
+                  <tr class="border-b-2 border-granum-border text-[10px] font-mono uppercase tracking-wider text-granum-subtleText">
+                    <th class="py-3 pr-3">Учасник</th>
+                    <th class="py-3 px-3">Секція & Трек</th>
+                    <th class="py-3 px-3">Тема дослідження / проєкту</th>
+                    <th class="py-3 pl-3">Контакти</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-granum-border/60">
+                  ${consented.length ? consented.map(u => `
+                    <tr class="hover:bg-granum-cream/60">
+                      <td class="py-3.5 pr-3">
+                        <div class="font-bold text-granum-burgundy">${esc(u.name)}</div>
+                        <div class="text-[11px] text-granum-subtleText">${esc(u.university)}</div>
+                      </td>
+                      <td class="py-3.5 px-3">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-granum-emeraldTint text-granum-emeraldScience font-bold text-[10px]">${esc(L.sectionShort[u.section])}</span>
+                        <div class="text-[10px] text-granum-subtleText mt-1">${u.track === 'science-lab' ? 'Science Lab' : 'Civic Hub'}</div>
+                      </td>
+                      <td class="py-3.5 px-3 max-w-xs text-granum-darkText">${esc(u.topic || '—')}</td>
+                      <td class="py-3.5 pl-3 font-mono text-[11px]">
+                        <div class="text-granum-emeraldScience font-semibold">${esc(u.email)}</div>
+                        <div class="text-granum-subtleText">${esc(u.phone)}</div>
+                      </td>
+                    </tr>
+                  `).join('') : `<tr><td colspan="4" class="py-8 text-center text-granum-subtleText">Немає учасників за вашим фільтром.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Partner Integration Form -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-granum-border shadow-granum">
+            <h2 class="font-granum text-2xl sm:text-3xl font-bold text-granum-burgundy mb-1">Анкета інтеграції партнера</h2>
+            <p class="text-xs text-granum-subtleText mb-5">Вкажіть деталі вашої участі у програмі, журі та на «GRANUM» — дані автоматично потрапляють до оргкомітету та Excel-звіту.</p>
+
+            <form onsubmit="savePartnerIntegration(event, '${p.id}')" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block font-bold text-granum-burgundy mb-1">Тема кейс-воркшопу (День 2, 14:00–16:00)</label>
+                <input id="prtWorkshop" type="text" value="${esc(p.workshopTopic)}" placeholder="Напр.: DeepTech-стартап із студентської лабораторії" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+              </div>
+              <div>
+                <label class="block font-bold text-granum-burgundy mb-1">Представник компанії в журі секції</label>
+                <input id="prtJury" type="text" value="${esc(p.juryMember)}" placeholder="ПІБ та посада експерта" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+              </div>
+              <div>
+                <label class="block font-bold text-granum-burgundy mb-1">Назва спецномінації на Гала-вечір «GRANUM»</label>
+                <input id="prtPrize" type="text" value="${esc(p.prizeName)}" placeholder="Напр.: Грант на розвиток дослідження / Стажування" class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+              </div>
+              <div>
+                <label class="block font-bold text-granum-burgundy mb-1">Посилання на логотип (SVG/AI) та брендбук</label>
+                <input id="prtAssets" type="text" value="${esc(p.brandAssetsUrl)}" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border">
+              </div>
+              <div class="sm:col-span-2 flex justify-end pt-2">
+                <button type="submit" class="px-6 py-2.5 rounded-full burgundy-gradient text-white font-bold shadow-burgundy-glow">
+                  Зберегти інтеграцію в базу
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      `;
+    }
+
+    /* ================= 4. ADMIN COMMAND CENTER + EXCEL HUB ================= */
+    function renderAdminView(root, admin) {
+      const esc = GranumDB.escapeHtml;
+      const L = GranumDB.LABELS;
+      const db = GranumDB.load();
+      const stats = GranumDB.getStats();
+      const pctTarget = Math.min(100, Math.round((stats.totalParticipants / 150) * 100));
+
+      const filteredParticipants = db.participants.filter(u => {
+        if (adminSectionFilter !== 'all' && u.section !== adminSectionFilter) return false;
+        if (adminSearch) {
+          const q = adminSearch.toLowerCase();
+          return (u.name + ' ' + u.email + ' ' + u.university + ' ' + u.badgeCode + ' ' + u.topic).toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const totalDebate = (stats.debate['shape-policy'] + stats.debate['beyond-politics']) || 1;
+      const pctShape = Math.round((stats.debate['shape-policy'] / totalDebate) * 100);
+      const pctBeyond = 100 - pctShape;
+
+      root.innerHTML = `
+        <section class="hero-velvet text-white py-10 border-b-2 border-granum-brass/50">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-granum-brass text-[#1E0A10] text-[10px] font-mono uppercase font-bold">Admin Command Center</span>
+                <span class="text-xs font-mono text-emerald-300">СНТ УжУ • 1–3 квітня 2027 • До 150 учасників</span>
+              </div>
+              <h1 class="font-granum text-3xl sm:text-5xl font-bold text-white mt-1">Панель оргкомітету GRANUM</h1>
+              <p class="text-xs sm:text-sm text-white/75 mt-1">Усі анкети учасників, партнерів, голосування дебатів та прямий експорт / імпорт Excel (.xlsx).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="GranumExcel.exportFullWorkbook()" class="px-5 py-3 rounded-full brass-gradient text-[#1E0A10] text-xs sm:text-sm font-bold shadow-lg hover:scale-[1.02] transition flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Експорт повної бази Excel (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+          <!-- Live KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-granum-border shadow-granum">
+              <div class="text-[10px] font-mono uppercase text-granum-subtleText font-bold">Учасників (Ціль 150)</div>
+              <div class="font-granum text-3xl font-bold text-granum-burgundy mt-1">${stats.totalParticipants}</div>
+              <div class="w-full h-1.5 rounded-full bg-granum-sand mt-2 overflow-hidden">
+                <div class="h-full bg-granum-emeraldScience" style="width:${Math.max(pctTarget, 6)}%"></div>
+              </div>
+              <div class="text-[10px] text-granum-emeraldScience font-semibold mt-1">Підтверджено: ${stats.approvedParticipants} • Нові: ${stats.pendingParticipants}</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-granum-border shadow-granum">
+              <div class="text-[10px] font-mono uppercase text-granum-subtleText font-bold">Check-in / Мерч</div>
+              <div class="font-granum text-3xl font-bold text-granum-emeraldScience mt-1">${stats.checkedInCount} / ${stats.merchIssuedCount}</div>
+              <div class="text-[11px] text-granum-subtleText mt-2">Присутні на локації та видані мерч-паки</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-granum-border shadow-granum">
+              <div class="text-[10px] font-mono uppercase text-granum-subtleText font-bold">Партнери / Спонсори</div>
+              <div class="font-granum text-3xl font-bold text-granum-burgundyCivic mt-1">${stats.totalPartners}</div>
+              <div class="text-[11px] text-granum-emeraldScience font-semibold mt-2">Підтверджено: ${stats.confirmedPartners}</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-granum-border shadow-granum">
+              <div class="text-[10px] font-mono uppercase text-granum-subtleText font-bold">Bograch Night</div>
+              <div class="font-granum text-3xl font-bold text-amber-800 mt-1">${stats.bograchCount}</div>
+              <div class="text-[11px] text-granum-subtleText mt-2">Порцій на Bograch Night</div>
+            </div>
+
+            <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 sm:p-5 border-2 border-granum-border shadow-granum">
+              <div class="text-[10px] font-mono uppercase text-granum-subtleText font-bold">Екскурсії Дня 3</div>
+              <div class="text-[11px] mt-1.5 space-y-1 text-granum-darkText">
+                <div class="flex justify-between"><span>Замок/Скансен:</span><strong>${stats.byExcursion.legends}</strong></div>
+                <div class="flex justify-between"><span>Невицький (авт.):</span><strong>${stats.byExcursion.fortress}</strong></div>
+                <div class="flex justify-between"><span>Ботсад/Ґалаґов:</span><strong>${stats.byExcursion.university}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXCEL & GOOGLE SHEETS HUB -->
+          <div class="rounded-3xl dark-emerald-gradient text-white p-6 sm:p-7 border border-granum-brass/50 shadow-xl space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-granum-brassLight text-[10px] font-mono uppercase tracking-[0.2em] font-bold">
+                  <i data-lucide="table" class="w-4 h-4"></i>
+                  <span>Excel (.xlsx) & Хмарна синхронізація таблиць</span>
+                </div>
+                <h2 class="font-granum text-2xl sm:text-3xl font-bold text-white mt-1">Експорт, Імпорт та Підключення до Google Sheets / Excel Online</h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="GranumExcel.exportFullWorkbook()" class="px-4 py-2 rounded-xl brass-gradient text-[#1E0A10] text-xs font-bold">Повний .xlsx (5 аркушів)</button>
+                <button onclick="GranumExcel.exportParticipantsExcel(false)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15">Учасники .xlsx</button>
+                <button onclick="GranumExcel.exportPartnersExcel()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15">Партнери .xlsx</button>
+                <button onclick="GranumExcel.exportFeedbackExcel()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15">Анкети .xlsx</button>
+                <button onclick="GranumExcel.exportParticipantsCsv()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15">CSV (UTF-8)</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-4 border-t border-white/15 text-xs">
+              <!-- Import Excel -->
+              <div class="lg:col-span-5 p-4 rounded-2xl bg-white/[0.06] border border-white/10 space-y-2.5">
+                <div class="font-bold text-granum-brassLight flex items-center gap-2">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                  <span>Імпорт учасників із вашого Excel (.xlsx / .csv)</span>
+                </div>
+                <p class="text-white/70 text-[11px]">Завантажте таблицю зі стовпцями «ПІБ», «Email», «ЗВО / Факультет», «Секція Дня 2» — записи миттєво додадуться в базу.</p>
+                <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(this)" class="block w-full text-[11px] text-white/80 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-granum-brass file:text-[#1E0A10] file:font-bold cursor-pointer">
+              </div>
+
+              <!-- Cloud Webhook (Google Sheets / Excel Online) -->
+              <div class="lg:col-span-7 p-4 rounded-2xl bg-white/[0.06] border border-white/10 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-emerald-300 flex items-center gap-2">
+                    <i data-lucide="cloud" class="w-4 h-4"></i>
+                    <span>Жива синхронізація з Google Таблицями / Excel Online (Webhook)</span>
+                  </div>
+                  <button onclick="copyAppsScript()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-mono text-granum-brassLight font-bold">
+                    Копіювати Apps Script
+                  </button>
+                </div>
+                <form onsubmit="saveWebhook(event)" class="flex flex-col sm:flex-row gap-2">
+                  <input id="webhookUrl" type="url" value="${esc(db.webhook?.url || '')}" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-white/20 text-white placeholder:text-white/40 text-xs">
+                  <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/25 border border-white/15 cursor-pointer whitespace-nowrap">
+                    <input id="webhookEnabled" type="checkbox" ${db.webhook?.enabled ? 'checked' : ''} class="accent-[#C9A227]">
+                    <span>Авто-відправка</span>
+                  </label>
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white whitespace-nowrap">Зберегти</button>
+                </form>
+                <div class="text-[10px] text-white/55">
+                  Статус: ${db.webhook?.enabled && db.webhook?.url ? '<span class="text-emerald-300 font-bold">Активно — кожна нова анкета летить у таблицю</span>' : 'Локальний режим (усі дані зберігаються у браузері та готові до .xlsx експорту)'}
+                </div>
+              </div>
+            </div>
+
+            <!-- Firebase Firestore Real Cross-Device Cloud Sync -->
+            <div class="mt-5 p-4 rounded-2xl bg-black/30 border border-granum-brass/35 space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-granum-brassLight">Хмарна база Firebase Firestore (вхід з різних пристроїв)</div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${window.GranumCloud && GranumCloud.isCloudReady() ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-white/60'}">
+                  ${window.GranumCloud && GranumCloud.isCloudReady() ? 'Підключено' : 'Не підключено'}
+                </span>
+              </div>
+              <form onsubmit="saveFirebaseCloud(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <input id="fbProjectId" type="text" value="${esc((window.GranumCloud && GranumCloud.getFirebaseConfig()?.projectId) || '')}" placeholder="Firebase Project ID (напр.: granum-2027)" class="sm:col-span-4 px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-granum-brassLight">
+                <input id="fbApiKey" type="text" value="${esc((window.GranumCloud && GranumCloud.getFirebaseConfig()?.apiKey) || '')}" placeholder="Firebase Web API Key" class="sm:col-span-5 px-3 py-2 rounded-xl bg-black/40 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-granum-brassLight">
+                <button type="submit" class="sm:col-span-3 px-4 py-2 rounded-xl brass-gradient text-granum-darkText font-bold uppercase tracking-wider text-[11px] hover:brightness-110 transition cursor-pointer">
+                  Зберегти і синхронізувати
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ADMIN MANAGEMENT TABS -->
+          <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-granum-border shadow-granum">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-granum-border">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="activeAdminTab='participants'; renderCabinet()" class="px-4 py-2 rounded-full text-xs font-bold transition ${activeAdminTab === 'participants' ? 'burgundy-gradient text-white' : 'bg-granum-sand text-granum-burgundy hover:bg-granum-border'}">
+                  Учасники (${db.participants.length})
+                </button>
+                <button onclick="activeAdminTab='partners'; renderCabinet()" class="px-4 py-2 rounded-full text-xs font-bold transition ${activeAdminTab === 'partners' ? 'burgundy-gradient text-white' : 'bg-granum-sand text-granum-burgundy hover:bg-granum-border'}">
+                  Партнери (${db.partners.length})
+                </button>
+                <button onclick="activeAdminTab='feedback'; renderCabinet()" class="px-4 py-2 rounded-full text-xs font-bold transition ${activeAdminTab === 'feedback' ? 'burgundy-gradient text-white' : 'bg-granum-sand text-granum-burgundy hover:bg-granum-border'}">
+                  Анкети & Дебати (${db.feedback.length})
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openRegistrationModal(null, null, true)" class="px-3.5 py-2 rounded-xl bg-granum-emeraldTint text-granum-emeraldScience text-xs font-bold hover:bg-granum-emeraldScience hover:text-white transition">+ Додати учасника</button>
+                <button onclick="if(confirm('Скинути локальну базу до стартового стану? Після скидання знадобиться повторний вхід за email і паролем.')){ GranumDB.resetDemo(); renderCabinet(); showToast('Базу скинуто. Увійдіть за email та паролем.'); }" class="px-3 py-2 rounded-xl text-[11px] text-granum-subtleText hover:bg-granum-sand font-semibold">Скинути базу</button>
+              </div>
+            </div>
+
+            ${activeAdminTab === 'participants' ? `
+              <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                <input type="text" value="${esc(adminSearch)}" oninput="adminSearch=this.value; renderCabinet()" placeholder="Пошук за ПІБ, бейджем, email, ЗВО, темою..." class="flex-1 px-4 py-2.5 rounded-xl bg-granum-cream border border-granum-border text-xs">
+                <select onchange="adminSectionFilter=this.value; renderCabinet()" class="px-3.5 py-2.5 rounded-xl bg-granum-cream border border-granum-border text-xs font-semibold">
+                  <option value="all" ${adminSectionFilter === 'all' ? 'selected' : ''}>Усі секції (${db.participants.length})</option>
+                  ${Object.keys(L.sections).map(k => `<option value="${k}" ${adminSectionFilter === k ? 'selected' : ''}>${L.sectionShort[k]} (${stats.bySection[k]})</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="granum-table-wrap mt-5">
+                <table class="w-full text-left text-xs min-w-[880px]">
+                  <thead>
+                    <tr class="border-b-2 border-granum-border text-[10px] font-mono uppercase tracking-wider text-granum-subtleText">
+                      <th class="py-3 pr-2">Бейдж & Учасник</th>
+                      <th class="py-3 px-2">Секція & Трек</th>
+                      <th class="py-3 px-2">Екскурсія / Бограч</th>
+                      <th class="py-3 px-2">Статус заявки</th>
+                      <th class="py-3 px-2">Реєстрація / Мерч</th>
+                      <th class="py-3 pl-2 text-right">Дія</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-granum-border/60">
+                    ${filteredParticipants.map(u => `
+                      <tr class="hover:bg-granum-cream/60">
+                        <td class="py-3 pr-2">
+                          <div class="font-mono text-[10px] text-granum-emeraldScience font-bold">${esc(u.badgeCode)}</div>
+                          <div class="font-bold text-granum-burgundy">${esc(u.name)}</div>
+                          <div class="text-[11px] text-granum-subtleText">${esc(u.university)} • ${esc(u.email)}</div>
+                        </td>
+                        <td class="py-3 px-2">
+                          <div class="font-bold text-granum-darkText">${esc(L.sectionShort[u.section])}</div>
+                          <div class="text-[11px] text-granum-subtleText">${u.track === 'science-lab' ? 'Science Lab' : 'Civic Hub'}</div>
+                          <div class="text-[10px] text-granum-subtleText truncate max-w-[200px]" title="${esc(u.topic)}">${esc(u.topic || 'Слухач')}</div>
+                        </td>
+                        <td class="py-3 px-2 text-[11px]">
+                          <div>${u.excursion === 'legends' ? 'Замок/Скансен' : u.excursion === 'fortress' ? 'Невицький замок' : 'Ботсад/Ґалаґов'}</div>
+                          <div class="${u.bograch ? 'text-emerald-700 font-semibold' : 'text-granum-subtleText'}">Бограч: ${u.bograch ? 'Так' : 'Ні'}</div>
+                        </td>
+                        <td class="py-3 px-2">
+                          <select onchange="adminSetParticipantStatus('${u.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold ${u.status === 'approved' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : u.status === 'rejected' ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-amber-50 border-amber-300 text-amber-900'}">
+                            <option value="pending" ${u.status === 'pending' ? 'selected' : ''}>На перевірці</option>
+                            <option value="approved" ${u.status === 'approved' ? 'selected' : ''}>Підтверджено</option>
+                            <option value="rejected" ${u.status === 'rejected' ? 'selected' : ''}>Доопрацювання</option>
+                          </select>
+                        </td>
+                        <td class="py-3 px-2">
+                          <div class="flex items-center gap-1.5">
+                            <button onclick="adminToggleField('${u.id}', 'checkedIn', ${!u.checkedIn})" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${u.checkedIn ? 'bg-granum-emeraldScience text-white border-granum-emeraldScience' : 'bg-white text-granum-subtleText border-granum-border'}">
+                              ${u.checkedIn ? 'Check-in ✓' : 'Check-in'}
+                            </button>
+                            <button onclick="adminToggleField('${u.id}', 'merchIssued', ${!u.merchIssued})" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${u.merchIssued ? 'bg-granum-burgundyCivic text-white border-granum-burgundyCivic' : 'bg-white text-granum-subtleText border-granum-border'}">
+                              ${u.merchIssued ? 'Мерч ✓' : 'Мерч'}
+                            </button>
+                          </div>
+                        </td>
+                        <td class="py-3 pl-2 text-right">
+                          <button onclick="adminDeleteParticipant('${u.id}')" title="Видалити" class="p-1.5 rounded-lg text-rose-700 hover:bg-rose-50">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+
+            ${activeAdminTab === 'partners' ? `
+              <div class="granum-table-wrap mt-5">
+                <table class="w-full text-left text-xs min-w-[780px]">
+                  <thead>
+                    <tr class="border-b-2 border-granum-border text-[10px] font-mono uppercase tracking-wider text-granum-subtleText">
+                      <th class="py-3 pr-2">Компанія & Контакт</th>
+                      <th class="py-3 px-2">Пакет & Секція</th>
+                      <th class="py-3 px-2">Воркшоп / Журі / Премія</th>
+                      <th class="py-3 px-2">Статус</th>
+                      <th class="py-3 pl-2 text-right">Дія</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-granum-border/60">
+                    ${db.partners.map(p => `
+                      <tr class="hover:bg-granum-cream/60">
+                        <td class="py-3.5 pr-2">
+                          <div class="font-bold text-granum-burgundy">${esc(p.orgName)}</div>
+                          <div class="text-[11px] text-granum-subtleText">${esc(p.contactName)} • ${esc(p.email)}</div>
+                          <div class="text-[10px] font-mono text-granum-subtleText">${esc(p.phone)}</div>
+                        </td>
+                        <td class="py-3.5 px-2">
+                          <div class="font-bold text-granum-emeraldScience">${esc(L.partnerTiers[p.tier])}</div>
+                          <div class="text-[11px] text-granum-subtleText">${p.targetSection === 'all' ? 'Усі секції' : esc(L.sectionShort[p.targetSection])}</div>
+                        </td>
+                        <td class="py-3.5 px-2 text-[11px] space-y-0.5 max-w-xs">
+                          <div><strong>Воркшоп:</strong> ${esc(p.workshopTopic || '—')}</div>
+                          <div><strong>Журі:</strong> ${esc(p.juryMember || '—')}</div>
+                          <div><strong>Awards:</strong> ${esc(p.prizeName || '—')}</div>
+                        </td>
+                        <td class="py-3.5 px-2">
+                          <select onchange="adminSetPartnerStatus('${p.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border text-[11px] font-bold ${p.status === 'confirmed' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : p.status === 'negotiating' ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-rose-50 border-rose-300 text-rose-900'}">
+                            <option value="new" ${p.status === 'new' ? 'selected' : ''}>Нова заявка</option>
+                            <option value="negotiating" ${p.status === 'negotiating' ? 'selected' : ''}>Переговори</option>
+                            <option value="confirmed" ${p.status === 'confirmed' ? 'selected' : ''}>Підтверджено</option>
+                          </select>
+                        </td>
+                        <td class="py-3.5 pl-2 text-right">
+                          <button onclick="adminDeletePartner('${p.id}')" class="p-1.5 rounded-lg text-rose-700 hover:bg-rose-50">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+
+            ${activeAdminTab === 'feedback' ? `
+              <div class="mt-5 space-y-5">
+                <!-- Live Oxford Debate Meter -->
+                <div class="p-5 rounded-2xl bg-granum-cream border border-granum-border">
+                  <div class="flex items-center justify-between text-xs font-bold mb-2">
+                    <span class="text-granum-burgundyCivic">Наука формує політику: ${pctShape}% (${stats.debate['shape-policy']})</span>
+                    <span class="text-granum-emeraldScience">Наука поза політикою: ${pctBeyond}% (${stats.debate['beyond-politics']})</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-granum-emeraldScience overflow-hidden flex">
+                    <div class="h-full bg-granum-burgundyCivic" style="width:${pctShape}%"></div>
+                  </div>
+                  <div class="text-[11px] text-granum-subtleText mt-2">Середня оцінка програми учасниками: <strong class="text-granum-burgundy">${stats.avgRating} / 5.0</strong></div>
+                </div>
+
+                <div class="space-y-3">
+                  ${db.feedback.map(f => `
+                    <div class="p-4 rounded-2xl bg-granum-cream/60 border border-granum-border flex flex-col sm:flex-row sm:items-start justify-between gap-3 text-xs">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <strong class="text-granum-burgundy">${esc(f.name)}</strong>
+                          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">★ ${f.rating}/5</span>
+                          <span class="text-[10px] font-mono text-granum-emeraldScience font-semibold">${esc(f.bestBlock)}</span>
+                        </div>
+                        <div class="text-[11px] text-granum-subtleText">Дебати: <em>${esc(L.debateVotes[f.debateVote])}</em></div>
+                        <p class="text-granum-darkText">${esc(f.suggestion || 'Без додаткового коментаря')}</p>
+                      </div>
+                      <button onclick="GranumDB.deleteFeedback('${f.id}'); renderCabinet()" class="self-end sm:self-start p-1.5 rounded-lg text-rose-700 hover:bg-rose-50">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+          </div>
+
+        </div>
+      `;
+    }
+
+    /* ================= ACTION HANDLERS ================= */
+    function handleCabinetLogin(e) {
+      e.preventDefault();
+      const res = GranumDB.login(
+        document.getElementById('loginEmail').value,
+        document.getElementById('loginPassword').value
+      );
+      if (!res.ok) {
+        const box = document.getElementById('loginError');
+        if (box) { box.innerText = res.error; box.classList.remove('hidden'); }
+        return;
+      }
+      showToast('Успішний вхід у кабінет GRANUM!');
+      renderCabinet();
+    }
+
+    function toggleLoginPassword() {
+      const inp = document.getElementById('loginPassword');
+      const icon = document.getElementById('loginEyeIcon');
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (icon) {
+        icon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function openAdminRegModal() {
+      const m = document.getElementById('adminRegModal');
+      const err = document.getElementById('admRegError');
+      if (err) err.classList.add('hidden');
+      if (m) {
+        m.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeAdminRegModal() {
+      const m = document.getElementById('adminRegModal');
+      if (m) {
+        m.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleAdminRegSubmit(e) {
+      e.preventDefault();
+      const res = GranumDB.registerAdmin({
+        name: document.getElementById('admRegName').value,
+        position: document.getElementById('admRegPos').value,
+        email: document.getElementById('admRegEmail').value,
+        password: document.getElementById('admRegPass').value,
+        inviteCode: document.getElementById('admRegInvite').value
+      });
+      if (!res.ok) {
+        const err = document.getElementById('admRegError');
+        if (err) { err.innerText = res.error; err.classList.remove('hidden'); }
+        return;
+      }
+      e.target.reset();
+      closeAdminRegModal();
+      showToast(`Акаунт адміністратора (${res.record.name}) створено!`);
+      renderCabinet();
+    }
+
+    function doLogout() {
+      GranumDB.logout();
+      showToast('Ви вийшли з особистого кабінету.');
+      renderCabinet();
+    }
+
+    function toggleParticipantCheck(id, key, val) {
+      const db = GranumDB.load();
+      const u = db.participants.find(x => x.id === id);
+      if (!u) return;
+      const checklist = { ...(u.checklist || {}), [key]: val };
+      GranumDB.updateParticipant(id, { checklist });
+      showToast('Чекліст оновлено!');
+    }
+
+    function saveParticipantProfile(e, id) {
+      e.preventDefault();
+      GranumDB.updateParticipant(id, {
+        name: document.getElementById('pEditName').value,
+        phone: document.getElementById('pEditPhone').value,
+        university: document.getElementById('pEditUni').value,
+        track: document.getElementById('pEditTrack').value,
+        section: document.getElementById('pEditSection').value,
+        topic: document.getElementById('pEditTopic').value,
+        excursion: document.getElementById('pEditExcursion').value,
+        dietary: document.getElementById('pEditDietary').value,
+        bograch: document.getElementById('pEditBograch').checked,
+        consentHR: document.getElementById('pEditHR').checked
+      });
+      showToast('Анкета учасника збережена та оновлена в Excel-базі!');
+      renderCabinet();
+    }
+
+    function savePartnerIntegration(e, id) {
+      e.preventDefault();
+      GranumDB.updatePartner(id, {
+        workshopTopic: document.getElementById('prtWorkshop').value,
+        juryMember: document.getElementById('prtJury').value,
+        prizeName: document.getElementById('prtPrize').value,
+        brandAssetsUrl: document.getElementById('prtAssets').value
+      });
+      showToast('Дані інтеграції партнера збережено!');
+      renderCabinet();
+    }
+
+    function adminSetParticipantStatus(id, status) {
+      GranumDB.updateParticipant(id, { status });
+      showToast('Статус учасника оновлено!');
+      renderCabinet();
+    }
+
+    function adminToggleField(id, field, val) {
+      GranumDB.updateParticipant(id, { [field]: val });
+      renderCabinet();
+    }
+
+    function adminDeleteParticipant(id) {
+      if (!confirm('Видалити цю заявку з бази?')) return;
+      GranumDB.deleteParticipant(id);
+      showToast('Запис видалено.');
+      renderCabinet();
+    }
+
+    function adminSetPartnerStatus(id, status) {
+      GranumDB.updatePartner(id, { status });
+      showToast('Статус партнера оновлено!');
+      renderCabinet();
+    }
+
+    function adminDeletePartner(id) {
+      if (!confirm('Видалити цього партнера?')) return;
+      GranumDB.deletePartner(id);
+      showToast('Партнера видалено.');
+      renderCabinet();
+    }
+
+    function handleExcelUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      GranumExcel.importParticipantsFromFile(file, () => {
+        input.value = '';
+        renderCabinet();
+      });
+    }
+
+    function saveWebhook(e) {
+      e.preventDefault();
+      GranumDB.saveWebhookConfig(
+        document.getElementById('webhookUrl').value,
+        document.getElementById('webhookEnabled').checked
+      );
+      showToast('Налаштування хмарної синхронізації збережено!');
+      renderCabinet();
+    }
+
+    function copyAppsScript() {
+      navigator.clipboard.writeText(GranumExcel.GOOGLE_APPS_SCRIPT_CODE);
+      showToast('Код Google Apps Script скопійовано! Вставте у Google Таблиці → Apps Script.');
+    }
+
+    async function saveFirebaseCloud(e) {
+      e.preventDefault();
+      if (!window.GranumCloud) return;
+      const projectId = document.getElementById('fbProjectId').value.trim();
+      const apiKey = document.getElementById('fbApiKey').value.trim();
+      if (!projectId || !apiKey) {
+        GranumCloud.saveFirebaseConfig(null);
+        showToast('Хмарну синхронізацію Firebase вимкнено.');
+        renderCabinet();
+        return;
+      }
+      GranumCloud.saveFirebaseConfig({ projectId, apiKey });
+      const res = await GranumCloud.syncAllWithLocalDB();
+      showToast(res.synced ? `Firebase підключено! Синхронізовано записів: ${res.added || 0}` : 'Ключі збережено. Перевірте правила доступу Firestore.');
+      renderCabinet();
+    }
+
+    window.onGranumDataChanged = renderCabinet;
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.GranumCloud && GranumCloud.isCloudReady()) {
+        await GranumCloud.syncAllWithLocalDB();
+      }
+      renderCabinet();
+    });
+  </script>
+</body>
+</html>

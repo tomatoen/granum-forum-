@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRANUM — Палітра кольорів, логотипи та іконки секцій</title>
+  <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070E0B;
+      --surface: #0D1B15;
+      --cream: #FAF6F0;
+      --brass: #C9A227;
+      --brass-light: #E5C158;
+      --border: rgba(201, 162, 39, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 36px 20px 64px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 32px;
+    }
+    .eyebrow { font-family: monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light); font-weight: 700; }
+    h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(24px, 3.6vw, 38px); margin: 6px 0 4px; text-transform: uppercase; }
+    h2 { font-family: 'Unbounded', sans-serif; font-size: 18px; text-transform: uppercase; margin: 0 0 16px; color: var(--cream); }
+    .sub { font-size: 13px; color: rgba(250,246,240,0.68); margin: 0; }
+    .btn {
+      background: linear-gradient(135deg, #E5C158, #C9A227); color: #1E0A10; border: 0; border-radius: 999px;
+      padding: 11px 20px; font-weight: 800; font-size: 12px; cursor: pointer; text-decoration: none;
+    }
+    .grid-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 40px; }
+    .swatch {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .swatch-box { height: 74px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); }
+    .hex {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--brass-light);
+      padding: 6px 10px; border-radius: 10px; font-family: monospace; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .hex:hover { background: rgba(201, 162, 39, 0.2); }
+    .logo-row {
+      display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-bottom: 32px;
+    }
+    .logo-row img { width: 88px; height: 88px; object-fit: contain; }
+    .sections-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+    .sec-card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sec-top { display: flex; align-items: center; gap: 16px; }
+    .sec-top img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 12px 24px rgba(0,0,0,0.45); flex-shrink: 0; }
+    .sec-title { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 800; text-transform: uppercase; }
+    .sec-sub { font-size: 12px; color: rgba(250,246,240,0.68); margin-top: 3px; }
+    .grad-bar { height: 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); }
+    .codes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(250,246,240,0.8); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); display: inline-block; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #072C21; color: #FAF6F0;
+      border: 1px solid #C9A227; padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      body { background: #fff; color: #111; padding: 12px; }
+      .btn, .toast { display: none; }
+      .swatch, .sec-card, .logo-row { background: #FAF6F0; color: #111; border-color: #C9A227; break-inside: avoid; }
+      .sec-sub, .sub, .chip { color: #333; }
+      h2 { color: #072C21; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="eyebrow">GRANUM • Брендбук кольорів</div>
+        <h1>Кольори логотипів та іконки секцій</h1>
+        <p class="sub">Натисніть на будь-який HEX-код, щоб скопіювати його в буфер обміну.</p>
+      </div>
+      <button class="btn" onclick="window.print()">Зберегти як PDF / Друк</button>
+    </div>
+
+    <!-- Main Logo Preview -->
+    <div class="logo-row">
+      <img src="logo-icon.svg" alt="GRANUM Squircle Logo">
+      <img src="logo-circle.svg" alt="GRANUM Circle Logo">
+      <div style="flex:1; min-width:220px;">
+        <div class="eyebrow" style="margin-bottom:4px;">Головний логотип GRANUM</div>
+        <div style="font-size:14px; font-weight:700;">Квадрат із заокругленими кутами (сайт) + Кругла аватарка (Instagram / Telegram)</div>
+        <div class="sub" style="margin-top:4px;">Файли: <code>logo-icon.svg</code>, <code>logo-circle.svg</code>, <code>logo-circle-1024.png</code></div>
+      </div>
+    </div>
+
+    <h2>1. Основна палітра логотипа і сайту</h2>
+    <div class="grid-main">
+      <div class="swatch">
+        <div class="swatch-box" style="background:#072C21;"></div>
+        <div style="font-weight:700; font-size:13px;">Темно-смарагдовий (основа лого)</div>
+        <button class="hex" onclick="copyHex('#072C21')"><span>#072C21</span><span>Копіювати</span></button>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:linear-gradient(135deg,#0E4A38,#072C21,#031913);"></div>
+        <div style="font-weight:700; font-size:13px;">Градієнт логотипа (верх → низ)</div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#0E4A38')">#0E4A38</button>
+          <button class="hex" onclick="copyHex('#031913')">#031913</button>
+          <button class="hex" onclick="copyHex('#186E53')">Лист #186E53</button>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:linear-gradient(135deg,#6B1328,#500E1E,#2D0711);"></div>
+        <div style="font-weight:700; font-size:13px;">Гранат Бургунді + зернятка</div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#500E1E')">#500E1E</button>
+          <button class="hex" onclick="copyHex('#6B1328')">#6B1328</button>
+          <button class="hex" onclick="copyHex('#E63963')">#E63963</button>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:linear-gradient(135deg,#E5C158,#C9A227);"></div>
+        <div style="font-weight:700; font-size:13px;">Латунь / Тепле золото</div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#C9A227')">#C9A227</button>
+          <button class="hex" onclick="copyHex('#E5C158')">#E5C158</button>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#FAF6F0;"></div>
+        <div style="font-weight:700; font-size:13px;">Кремовий / Обводка лого</div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#FAF6F0')">#FAF6F0</button>
+          <button class="hex" onclick="copyHex('#FAF7F2')">#FAF7F2</button>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-box" style="background:#070E0B;"></div>
+        <div style="font-weight:700; font-size:13px;">Глибокий фон сайту (Obsidian)</div>
+        <button class="hex" onclick="copyHex('#070E0B')"><span>#070E0B</span><span>Копіювати</span></button>
+      </div>
+    </div>
+
+    <h2>2. Іконки та кольори всіх 6 секцій / активностей</h2>
+    <div class="sections-grid">
+      <!-- 1. BIOS & VITAE -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <img src="assets/logos/logo_1_bios_vitae.svg" alt="BIOS & VITAE">
+          <div>
+            <div class="sec-title">1. BIOS &amp; VITAE</div>
+            <div class="sec-sub">Природничо-медична секція • Шавлієвий</div>
+          </div>
+        </div>
+        <div class="grad-bar" style="background:linear-gradient(135deg,#0E5C45,#064E3B,#042E22);"></div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#0A5640')"><span class="dot" style="background:#0A5640;"></span>Іконка #0A5640</button>
+          <button class="hex" onclick="copyHex('#064E3B')"><span class="dot" style="background:#064E3B;"></span>#064E3B</button>
+          <button class="hex" onclick="copyHex('#0E5C45')">#0E5C45</button>
+          <button class="hex" onclick="copyHex('#042E22')">#042E22</button>
+        </div>
+      </div>
+
+      <!-- 2. QUANTUM & CODE -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <img src="assets/logos/logo_2_quantum_code.svg" alt="QUANTUM & CODE">
+          <div>
+            <div class="sec-title">2. QUANTUM &amp; CODE</div>
+            <div class="sec-sub">Фізмат, ІТ та інженерія • Сапфіровий</div>
+          </div>
+        </div>
+        <div class="grad-bar" style="background:linear-gradient(135deg,#1B3B73,#10254D,#09152D);"></div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#142F5E')"><span class="dot" style="background:#142F5E;"></span>Іконка #142F5E</button>
+          <button class="hex" onclick="copyHex('#10254D')"><span class="dot" style="background:#10254D;"></span>#10254D</button>
+          <button class="hex" onclick="copyHex('#1B3B73')">#1B3B73</button>
+          <button class="hex" onclick="copyHex('#09152D')">#09152D</button>
+        </div>
+      </div>
+
+      <!-- 3. LOGOS & CULTURA -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <img src="assets/logos/logo_3_logos_cultura.svg" alt="LOGOS & CULTURA">
+          <div>
+            <div class="sec-title">3. LOGOS &amp; CULTURA</div>
+            <div class="sec-sub">Гуманітарна секція • Бургунді / Теракот</div>
+          </div>
+        </div>
+        <div class="grad-bar" style="background:linear-gradient(135deg,#8B2235,#6B0F1A,#420810);"></div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#7A1728')"><span class="dot" style="background:#7A1728;"></span>Іконка #7A1728</button>
+          <button class="hex" onclick="copyHex('#6B0F1A')"><span class="dot" style="background:#6B0F1A;"></span>#6B0F1A</button>
+          <button class="hex" onclick="copyHex('#8B2235')">#8B2235</button>
+          <button class="hex" onclick="copyHex('#3D0711')">Гранат #3D0711</button>
+        </div>
+      </div>
+
+      <!-- 4. CIVITAS & IUS -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <img src="assets/logos/logo_4_civitas_ius.svg" alt="CIVITAS & IUS">
+          <div>
+            <div class="sec-title">4. CIVITAS &amp; IUS</div>
+            <div class="sec-sub">Право, політика й економіка • Сливовий</div>
+          </div>
+        </div>
+        <div class="grad-bar" style="background:linear-gradient(135deg,#5A1E57,#3E123C,#240823);"></div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#4A1647')"><span class="dot" style="background:#4A1647;"></span>Іконка #4A1647</button>
+          <button class="hex" onclick="copyHex('#3E123C')"><span class="dot" style="background:#3E123C;"></span>#3E123C</button>
+          <button class="hex" onclick="copyHex('#5A1E57')">#5A1E57</button>
+          <button class="hex" onclick="copyHex('#240823')">#240823</button>
+        </div>
+      </div>
+
+      <!-- 5. TERRA & VOX -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <img src="assets/logos/logo_5_terra_vox.svg" alt="TERRA & VOX">
+          <div>
+            <div class="sec-title">5. TERRA &amp; VOX</div>
+            <div class="sec-sub">Туризм, комунікації, медіа • Бірюзовий</div>
+          </div>
+        </div>
+        <div class="grad-bar" style="background:linear-gradient(135deg,#106A6A,#094B4B,#042D2D);"></div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#0C5858')"><span class="dot" style="background:#0C5858;"></span>Іконка #0C5858</button>
+          <button class="hex" onclick="copyHex('#094B4B')"><span class="dot" style="background:#094B4B;"></span>#094B4B</button>
+          <button class="hex" onclick="copyHex('#106A6A')">#106A6A</button>
+          <button class="hex" onclick="copyHex('#042D2D')">#042D2D</button>
+        </div>
+      </div>
+
+      <!-- 6. PROJECT ARENA -->
+      <div class="sec-card">
+        <div class="sec-top">
+          <img src="assets/logos/logo_6_project_arena.svg" alt="PROJECT ARENA">
+          <div>
+            <div class="sec-title">PROJECT ARENA</div>
+            <div class="sec-sub">Відкрита активність • Вохристий / Золотий</div>
+          </div>
+        </div>
+        <div class="grad-bar" style="background:linear-gradient(135deg,#E5C158,#C9A227,#A27D14);"></div>
+        <div class="codes">
+          <button class="hex" onclick="copyHex('#B88F1C')"><span class="dot" style="background:#B88F1C;"></span>Іконка #B88F1C</button>
+          <button class="hex" onclick="copyHex('#C9A227')"><span class="dot" style="background:#C9A227;"></span>#C9A227</button>
+          <button class="hex" onclick="copyHex('#E5C158')">#E5C158</button>
+          <button class="hex" onclick="copyHex('#A27D14')">#A27D14</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Скопійовано!</div>
+
+  <script>
+    function copyHex(code) {
+      navigator.clipboard.writeText(code).catch(() => {});
+      const t = document.getElementById('toast');
+      t.textContent = 'Скопійовано: ' + code;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+  </script>
+</body>
+</html>

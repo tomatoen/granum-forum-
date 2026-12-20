@@ -1,0 +1,686 @@
+/* GRANUM — Форум науки та лідерства (СНТ УжНУ)
+   Shared Editorial, Mobile-First & Cabinet Stylesheet */
+
+:root {
+  --emerald-night: #041610;
+  --emerald-imperial: #072C21;
+  --emerald-science: #064E3B;
+  --emerald-rich: #0F5132;
+  --burgundy-dark: #2D0711;
+  --burgundy-royal: #500E1E;
+  --burgundy-civic: #6B0F1A;
+  --burgundy-vivid: #800020;
+  --brass: #C9A227;
+  --brass-light: #E5C158;
+  --cream: #FAF6F0;
+  --sand: #F3EDE2;
+  --border: #E1D6C2;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--cream);
+  color: #1E0A10;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reserve space for fixed mobile bottom bar — replaced by sticky top quick-nav (zero iOS 26 / Netlify bottom collision) */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+.font-granum {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-logo {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EDE2;
+}
+::-webkit-scrollbar-thumb {
+  background: #072C21;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6B0F1A;
+}
+
+/* Signature Gradients */
+.burgundy-gradient {
+  background: linear-gradient(135deg, #800020 0%, #6B0F1A 45%, #3A0713 100%);
+}
+
+.dark-emerald-gradient {
+  background: linear-gradient(135deg, #0F5132 0%, #072C21 55%, #041610 100%);
+}
+
+.brass-gradient {
+  background: linear-gradient(135deg, #E5C158 0%, #C9A227 55%, #9C7A14 100%);
+}
+
+.brass-text {
+  background: linear-gradient(135deg, #F3DC92 0%, #C9A227 55%, #DFB743 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-velvet {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% -10%, rgba(128, 0, 32, 0.34), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10% 95%, rgba(15, 81, 50, 0.32), transparent 65%),
+    radial-gradient(ellipse 45% 45% at 92% 85%, rgba(107, 15, 26, 0.35), transparent 65%),
+    #041610;
+}
+
+.hero-velvet-burgundy {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% -10%, rgba(15, 81, 50, 0.35), transparent 70%),
+    radial-gradient(ellipse 55% 55% at 15% 90%, rgba(128, 0, 32, 0.45), transparent 65%),
+    radial-gradient(ellipse 45% 45% at 90% 80%, rgba(201, 162, 39, 0.16), transparent 65%),
+    #24060E;
+}
+
+/* Subtle Architectural Grid */
+.bg-library-grid {
+  background-image: radial-gradient(rgba(250, 246, 240, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Portal Card Hover Shimmer */
+.portal-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease;
+}
+.portal-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(201, 162, 39, 0.09) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.portal-card:hover::before {
+  transform: translateX(100%);
+}
+@media (hover: hover) {
+  .portal-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Program Tab Active State */
+.day-tab {
+  transition: all 0.25s ease;
+}
+.day-tab.active-day {
+  background: linear-gradient(135deg, #0F5132 0%, #072C21 100%);
+  color: #FAF6F0;
+  border-color: #C9A227;
+  box-shadow: 0 12px 26px -8px rgba(7, 44, 33, 0.45);
+}
+.day-tab.active-day .day-sub {
+  color: #E5C158;
+}
+
+/* Timeline connector */
+.timeline-item {
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 28px;
+  bottom: -16px;
+  width: 2px;
+  background: linear-gradient(to bottom, #C9A227, rgba(225, 214, 194, 0.4));
+}
+.timeline-item:last-child::before {
+  display: none;
+}
+
+/* Modal Backdrop & Mobile Bottom-Sheet Polish */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+}
+@media (max-width: 639px) {
+  .modal-sheet-container {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  .modal-sheet {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    max-height: 92dvh !important;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Accessible Touch Targets on Mobile (excludes checkboxes, radios, inline links & compact pills) */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select,
+  textarea {
+    min-height: 42px;
+  }
+  .mobile-top-quicknav a {
+    min-height: 36px;
+  }
+}
+
+/* Flippable 2-Sided Digital Badge */
+.badge-flip-scene {
+  perspective: 1100px;
+}
+.badge-flip-card {
+  position: relative;
+  width: 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.badge-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.badge-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.badge-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Data Table Horizontal Scroll Polish */
+.granum-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.granum-table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Hide scrollbars cleanly for horizontal pill scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+   CINEMATIC DYNAMICS, PAGE TRANSITIONS & MICRO-INTERACTIONS
+   ============================================================================ */
+
+/* 1. Top Brass Scroll Progress Bar (Desktop only — avoids iOS Dynamic Island floating line) */
+.granum-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #0F5132 0%, #C9A227 50%, #E5C158 75%, #800020 100%);
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.65);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+@media (max-width: 1023px) {
+  .granum-scroll-progress {
+    display: none !important;
+  }
+}
+
+/* 2. Smooth Page-Transition Curtain (Zero transform jitter on body) */
+body.granum-page-leaving {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+/* 3. Clean Editorial Scroll-Reveal (Subtle, rock-solid opacity fade — no layout jump) */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+}
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+[data-reveal-delay="4"] { transition-delay: 0.32s; }
+
+/* 4. Interactive Cursor Spotlight on Portal Cards (4 Брами) */
+.portal-card {
+  --mx: 50%;
+  --my: 50%;
+}
+.portal-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(229, 193, 88, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.portal-card:hover::after {
+  opacity: 1;
+}
+
+/* 5. Floating Ambient Brass/Ruby Particles in Hero */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-particle {
+  position: absolute;
+  border-radius: 9999px;
+  animation: granumFloat var(--dur, 12s) ease-in-out infinite alternate;
+  opacity: var(--op, 0.45);
+}
+@keyframes granumFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--dx, 14px), var(--dy, -22px), 0) scale(1.25);
+  }
+  100% {
+    transform: translate3d(calc(var(--dx, 14px) * -0.7), calc(var(--dy, -22px) * 1.4), 0) scale(0.92);
+  }
+}
+
+/* 6. Gentle Floating Arch Animation */
+.arch-float {
+  animation: archBreath 7s ease-in-out infinite;
+}
+@keyframes archBreath {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+/* 7. Program Panel Fade-Slide Switch */
+.day-panel-animate {
+  animation: dayPanelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dayPanelIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 8. FAQ Smooth Accordion (100% Safari-proof collapse — zero bleeding padding!) */
+.faq-item .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+.faq-item .faq-answer > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.faq-item:not(.open) .faq-answer {
+  pointer-events: none;
+  opacity: 0;
+}
+.faq-item.open .faq-answer {
+  opacity: 1;
+}
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* 9. Social Pill Hover Glow */
+.social-pill {
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.social-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -6px rgba(201, 162, 39, 0.4);
+}
+
+/* 10. Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  body, .hero-particle, .arch-float, [data-reveal] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* 11. Print-Ready Digital QR Badge (PDF Export in Cabinet) */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printableBadgeArea, #printableBadgeArea * {
+    visibility: visible !important;
+  }
+  #printableBadgeArea {
+    position: fixed !important;
+    left: 50% !important;
+    top: 40px !important;
+    transform: translateX(-50%) !important;
+    width: 380px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ============================================================================
+   12. EDITORIAL BENTO MODE & GLOSSY POMEGRANATE SEEDS (BEHANCE LUXURY STYLE)
+   ============================================================================ */
+body.granum-editorial {
+  background-color: #070E0B;
+  color: #FAF6F0;
+}
+body.granum-editorial ::-webkit-scrollbar-track {
+  background: #070E0B;
+}
+body.granum-editorial ::-webkit-scrollbar-thumb {
+  background: #6B0F1A;
+}
+
+.font-display {
+  font-family: 'Unbounded', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+.bento-card {
+  border-radius: 30px;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+.bento-card-hover {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+.bento-card-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(229, 193, 88, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+@media (hover: hover) {
+  .bento-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.65);
+  }
+  .bento-card-hover:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Floating Pill Nav (Hero Seam + Sticky Scroll) */
+.granum-pill-nav {
+  background: rgba(250, 246, 240, 0.96);
+  backdrop-filter: blur(18px);
+  color: #070E0B;
+  border: 1.5px solid rgba(201, 162, 39, 0.45);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.65), 0 0 0 4px rgba(7, 14, 11, 0.45);
+}
+
+/* Glossy Faceted Pomegranate Seeds (Interactive Ukrainian Quote Jewels — ZERO idle jitter) */
+.granum-seed {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 20;
+  transform: rotate(var(--seed-rot, 0deg));
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+.granum-seed:hover {
+  transform: rotate(var(--seed-rot, 0deg)) scale(1.24);
+  filter: drop-shadow(0 10px 18px rgba(229, 193, 88, 0.65));
+}
+.granum-seed:active {
+  transform: rotate(var(--seed-rot, 0deg)) scale(0.95);
+}
+
+body.granum-editorial .hero-particles {
+  display: none !important;
+}
+
+/* Editorial Carousel Snap */
+.bento-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.bento-carousel > * {
+  scroll-snap-align: start;
+}
+
+/* Editorial Quiz Row (Matching Reference Bottom Selector) */
+.editorial-quiz-row {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(250, 246, 240, 0.12);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-quiz-row:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(201, 162, 39, 0.45);
+}
+.editorial-quiz-row.is-active {
+  background: rgba(107, 15, 26, 0.38);
+  border-color: #C9A227;
+  box-shadow: 0 10px 30px -10px rgba(128, 0, 32, 0.55);
+}
+
+/* Editorial Filter Tab */
+.editorial-filter-btn {
+  color: rgba(250, 246, 240, 0.52);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.editorial-filter-btn:hover,
+.editorial-filter-btn.is-active {
+  color: #E5C158;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .granum-seed {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   13. NATIVE MOBILE APP EXPERIENCE (iOS 26 / ANDROID PWA POLISH — ZERO COLLISION)
+   ============================================================================ */
+@media (max-width: 1023px) {
+  body.granum-editorial {
+    padding-bottom: 0;
+  }
+
+  /* Prevent iOS Safari auto-zoom when focusing inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="url"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Comfortable mobile card geometry */
+  .bento-card {
+    border-radius: 24px;
+    max-width: 100%;
+  }
+
+  button:active,
+  a:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Top Sticky Mobile Quick-Nav Strip (Zero bottom collision with iOS 26 Safari bar or Netlify badge) */
+.mobile-top-quicknav {
+  background: rgba(7, 14, 11, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.mobile-top-quicknav .app-tab-active {
+  background: rgba(201, 162, 39, 0.18);
+  border-color: rgba(201, 162, 39, 0.45);
+  color: #E5C158;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   14 & 15. BULLETPROOF INPUT READABILITY (LIGHT MODALS/CABINET vs DARK LUXURY)
+   ============================================================================ */
+/* 1. Default inputs/selects/textareas inside light cards & modals use dark ink */
+.modal-sheet input,
+.modal-sheet select,
+.modal-sheet textarea,
+#cabinetApp .bg-\[\#FAF6F0\] input,
+#cabinetApp .bg-\[\#FAF6F0\] select,
+#cabinetApp .bg-\[\#FAF6F0\] textarea,
+#cabinetApp .bg-white input,
+#cabinetApp .bg-white select,
+#cabinetApp .bg-white textarea {
+  color: #1A0B0F !important;
+  -webkit-text-fill-color: #1A0B0F !important;
+  background-color: #ffffff !important;
+  color-scheme: light;
+}
+.modal-sheet input::placeholder,
+.modal-sheet textarea::placeholder,
+#cabinetApp .bg-\[\#FAF6F0\] input::placeholder,
+#cabinetApp .bg-white input::placeholder {
+  color: #7D6D71 !important;
+  -webkit-text-fill-color: #7D6D71 !important;
+  opacity: 1;
+}
+.modal-sheet,
+.modal-sheet label,
+.modal-sheet span {
+  color: #1A0B0F;
+}
+.modal-sheet label.block,
+.modal-sheet .text-granum-burgundy {
+  color: #500E1E;
+}
+
+/* 2. Dark luxury inputs (Story generator, Seed wall, Firebase dark card) */
+input.granum-input-luxury,
+textarea.granum-input-luxury,
+select.granum-input-luxury,
+#fbProjectId,
+#fbApiKey {
+  background-color: #06140F !important;
+  border: 1.5px solid rgba(250, 246, 240, 0.22) !important;
+  color: #FAF6F0 !important;
+  -webkit-text-fill-color: #FAF6F0 !important;
+  caret-color: #E5C158 !important;
+  color-scheme: dark;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+input.granum-input-luxury:hover,
+textarea.granum-input-luxury:hover {
+  border-color: rgba(201, 162, 39, 0.5) !important;
+}
+input.granum-input-luxury:focus,
+textarea.granum-input-luxury:focus,
+#fbProjectId:focus,
+#fbApiKey:focus {
+  outline: none !important;
+  border-color: #E5C158 !important;
+  background-color: #081C15 !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.22);
+}
+input.granum-input-luxury::placeholder,
+textarea.granum-input-luxury::placeholder,
+#fbProjectId::placeholder,
+#fbApiKey::placeholder {
+  color: rgba(250, 246, 240, 0.45) !important;
+  -webkit-text-fill-color: rgba(250, 246, 240, 0.45) !important;
+  opacity: 1;
+}
+input.granum-input-luxury:-webkit-autofill,
+input.granum-input-luxury:-webkit-autofill:hover,
+input.granum-input-luxury:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FAF6F0 !important;
+  caret-color: #E5C158 !important;
+  -webkit-box-shadow: 0 0 0 1000px #06140F inset !important;
+  box-shadow: 0 0 0 1000px #06140F inset !important;
+}
+
+/* Native iOS Bottom Sheet Handle */
+@media (max-width: 639px) {
+  .modal-sheet::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(30, 10, 16, 0.2);
+    margin: -6px auto 14px auto;
+  }
+}
+
+/* Custom sleek chevron on all native selects (eliminates ugly macOS Safari grey bar) */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C9A227' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px !important;
+}
+
+.story-pill {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1.5px solid rgba(250, 246, 240, 0.13);
+  color: rgba(250, 246, 240, 0.85);
+  transition: all 0.2s ease;
+}
+.story-pill:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(201, 162, 39, 0.45);
+  color: #FAF6F0;
+}
+.story-pill.is-selected {
+  background: linear-gradient(135deg, rgba(107, 15, 26, 0.85) 0%, rgba(71, 10, 19, 0.92) 100%);
+  border-color: #E5C158;
+  color: #FAF6F0;
+  box-shadow: 0 8px 22px -8px rgba(107, 15, 26, 0.7);
+}
+.story-event-pill.is-checked {
+  background: rgba(6, 78, 59, 0.55);
+  border-color: #E5C158;
+  color: #FAF6F0;
+}
