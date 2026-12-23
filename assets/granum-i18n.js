@@ -962,6 +962,7 @@
     'Наукові секції та Arena': 'Academic Sections & Arena',
     '1,0 / 0,5 ЄКТС': '1.0 / 0.5 ECTS',
     'Офіційний сертифікат': 'Official Certificate',
+    'Сертифікація': 'Certification',
     '[ • ] Напрями форуму': '[ • ] Forum Tracks',
     'П’ять наукових секцій та Project Arena': 'Five Academic Sections & Project Arena',
     'До 30 відібраних учасників у кожній секції • Оберіть картку, щоб переглянути теми й регламент': 'Up to 30 selected participants per section • Select a card to view topics and rules',
@@ -1477,6 +1478,7 @@
     'Структура матеріалів': 'Paper Structure',
     'IMRAD / аналітика': 'IMRAD / analytical',
     'Офіційний сертифікат': 'Official Certificate',
+    'Сертифікація': 'Certification',
     'Усі доповідачі секції отримають офіційний сертифікат учасника, конструктивний зворотний зв’язок від модераторів та публікацію тез в електронному збірнику.': 'All section speakers receive an official participant certificate, constructive feedback from moderators, and abstract publication in the digital proceedings.'
   };
 
