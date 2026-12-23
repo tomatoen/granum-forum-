@@ -1450,7 +1450,15 @@
     'Блок доповідей №2 та підбиття підсумків секції.': 'Presentation Block II and section wrap-up.',
     'Обід (Grand Hall Four Seasons).': 'Lunch (Grand Hall Four Seasons).',
     'Відкрита активність «Project Arena» — презентації стартапів та ініціатив.': 'Open “Project Arena” activity — showcasing student startups and initiatives.',
-    'Підписання Резолюції «Зерна єдності» у Закарпатській обласній філармонії.': 'Signing of the “Seeds of Unity” Resolution at the Transcarpathian Regional Philharmonic.'
+    'Підписання Резолюції «Зерна єдності» у Закарпатській обласній філармонії.': 'Signing of the “Seeds of Unity” Resolution at the Transcarpathian Regional Philharmonic.',
+    'Фінал Школи стартапів УжУ: презентації проєктів учасників школи у відкритому форматі — окрема реєстрація не потрібна.': 'UzhU Startup School Finals: open presentations by school finalists — no separate registration required.',
+    'Фінал Школи стартапів УжУ у відкритому форматі — окрема реєстрація не потрібна.': 'UzhU Startup School Finals in an open format — no separate registration required.',
+    'Фінал Школи стартапів УжУ': 'UzhU Startup School Finals',
+    'PROJECT ARENA — Фінал Школи стартапів УжУ | GRANUM': 'PROJECT ARENA — UzhU Startup School Finals | GRANUM',
+    'Відкритий фінал Школи стартапів УжУ у п’ятницю вдень: фіналісти школи презентують свої проєкти, а всі учасники форуму можуть вільно відвідати подію — окрема реєстрація не потрібна.': 'Open finals of the UzhU Startup School on Friday afternoon: school finalists pitch their projects, and all forum participants are welcome to attend freely — no separate registration required.',
+    'Реєстрація:': 'Registration:',
+    'Не потрібна — вільний вхід': 'Not required — open entry',
+    'Project Arena — це фінал Школи стартапів УжУ. Окрема реєстрація не потрібна: усі учасники форуму можуть вільно відвідати презентації фіналістів.': 'Project Arena serves as the finals of the UzhU Startup School. No separate registration is required: all forum participants are welcome to attend the finalists’ pitches.'
   };
 
   /* ==================== DYNAMIC RUNTIME PATTERNS ==================== */

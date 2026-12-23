@@ -1,5 +1,5 @@
 /* GRANUM Forum PWA Service Worker (v3 — Network-First HTML/JS/CSS, Zero Stale Cache) */
-const CACHE_NAME = 'granum-app-v17';
+const CACHE_NAME = 'granum-app-v18';
 const APP_SHELL = [
   './',
   './index.html',

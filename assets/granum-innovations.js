@@ -160,7 +160,7 @@
     'logos-cultura': { name: 'LOGOS & CULTURA', subUk: 'Гуманітарні науки', subEn: 'Humanities', accent: '#FB7185', bg1: '#7D172B', bg2: '#2D0711' },
     'civitas-ius': { name: 'CIVITAS & IUS', subUk: 'Право, політика й економіка', subEn: 'Law, Policy & Economics', accent: '#C084FC', bg1: '#4D184A', bg2: '#1E081D' },
     'terra-vox': { name: 'TERRA & VOX', subUk: 'Туризм і комунікації', subEn: 'Tourism & Communications', accent: '#2DD4BF', bg1: '#0C5C5C', bg2: '#042626' },
-    'project-arena': { name: 'PROJECT ARENA', subUk: 'Стартапи та ініціативи', subEn: 'Startups & Initiatives', accent: '#FFE082', bg1: '#B88914', bg2: '#3D2B04' }
+    'project-arena': { name: 'PROJECT ARENA', subUk: 'Фінал Школи стартапів УжУ', subEn: 'UzhU Startup School Finals', accent: '#FFE082', bg1: '#B88914', bg2: '#3D2B04' }
   };
 
   function setStoryRole(role) {
