@@ -1458,7 +1458,26 @@
     'Відкритий фінал Школи стартапів УжУ у п’ятницю вдень: фіналісти школи презентують свої проєкти, а всі учасники форуму можуть вільно відвідати подію — окрема реєстрація не потрібна.': 'Open finals of the UzhU Startup School on Friday afternoon: school finalists pitch their projects, and all forum participants are welcome to attend freely — no separate registration required.',
     'Реєстрація:': 'Registration:',
     'Не потрібна — вільний вхід': 'Not required — open entry',
-    'Project Arena — це фінал Школи стартапів УжУ. Окрема реєстрація не потрібна: усі учасники форуму можуть вільно відвідати презентації фіналістів.': 'Project Arena serves as the finals of the UzhU Startup School. No separate registration is required: all forum participants are welcome to attend the finalists’ pitches.'
+    'Project Arena — це фінал Школи стартапів УжУ. Окрема реєстрація не потрібна: усі учасники форуму можуть вільно відвідати презентації фіналістів.': 'Project Arena serves as the finals of the UzhU Startup School. No separate registration is required: all forum participants are welcome to attend the finalists’ pitches.',
+    'Стандарти якості': 'Quality Standards',
+    'Академічні стандарти та доброчесність': 'Academic Standards & Integrity',
+    'Доповідь 7 хв і дискусія 5 хв Q&A, чітка методологія, доказовість, наукова новизна та практична цінність дослідження.': '7-minute presentation and 5-minute Q&A discussion, clear methodology, evidence-based rigor, scientific novelty, and practical impact.',
+    'Академічний діалог': 'Academic Dialogue',
+    'Конструктивний зворотний зв’язок від модераторів і колег, відкрита дискусія та міждисциплінарна співпраця без бального оцінювання.': 'Constructive feedback from moderators and peers, open scholarly discussion, and interdisciplinary collaboration without point-based scoring.',
+    'Ментори й модератори': 'Mentors & Moderators',
+    'Фільтрована HR-база талантів (за згодою учасників) з експортом в Excel (.xlsx) та анкета інтеграції у програму форуму.': 'Filterable HR talent pool (opt-in participants) with Excel (.xlsx) export and forum program integration brief.',
+    '[ Формат і стандарти ]': '[ Format & Standards ]',
+    'Регламент секції': 'Section Format',
+    'Доповідь учасника': 'Participant Presentation',
+    '7 хвилин': '7 minutes',
+    'Дискусія Q&A': 'Q&A Discussion',
+    '5 хвилин': '5 minutes',
+    'Оригінальність тез': 'Abstract Originality',
+    'від 75%': '75% minimum',
+    'Структура матеріалів': 'Paper Structure',
+    'IMRAD / аналітика': 'IMRAD / analytical',
+    'Офіційний сертифікат': 'Official Certificate',
+    'Усі доповідачі секції отримають офіційний сертифікат учасника, конструктивний зворотний зв’язок від модераторів та публікацію тез в електронному збірнику.': 'All section speakers receive an official participant certificate, constructive feedback from moderators, and abstract publication in the digital proceedings.'
   };
 
   /* ==================== DYNAMIC RUNTIME PATTERNS ==================== */
