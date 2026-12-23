@@ -49,7 +49,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="assets/granum.css?v=20261220v16">
+  <link rel="stylesheet" href="assets/granum.css?v=20261223v17">
 </head>
 <body class="granum-editorial min-h-screen flex flex-col selection:bg-granum-burgundyCivic selection:text-white">
 
@@ -119,7 +119,7 @@
 
       <form onsubmit="handleAdminRegSubmit(event)" class="mt-4 space-y-3.5 text-xs">
         <div>
-          <label class="block font-bold text-granum-burgundy mb-1">Прізвище та ім'я *</label>
+          <label class="block font-bold text-granum-burgundy mb-1">Прізвище та ім’я *</label>
           <input id="admRegName" type="text" required placeholder="Іванна Коваль" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-granum-border focus:outline-none focus:border-granum-emeraldScience">
         </div>
         <div>
@@ -151,12 +151,12 @@
     </div>
   </div>
 
-  <script src="assets/granum-config.js?v=20261220v16"></script>
-  <script src="assets/granum-cloud.js?v=20261220v16"></script>
-  <script src="assets/granum-db.js?v=20261220v16"></script>
-  <script src="assets/granum-excel.js?v=20261220v16"></script>
-  <script src="assets/granum-i18n.js?v=20261220v16"></script>
-  <script src="assets/granum.js?v=20261220v16"></script>
+  <script src="assets/granum-config.js?v=20261223v17"></script>
+  <script src="assets/granum-cloud.js?v=20261223v17"></script>
+  <script src="assets/granum-db.js?v=20261223v17"></script>
+  <script src="assets/granum-excel.js?v=20261223v17"></script>
+  <script src="assets/granum-i18n.js?v=20261223v17"></script>
+  <script src="assets/granum.js?v=20261223v17"></script>
   <script>
     /* ==========================================================================
        CABINET APPLICATION (Participant, Partner, Admin Role Views)
@@ -422,7 +422,7 @@
                           <div class="text-white/80">09:00 Реєстрація • 10:00 Відкриття • 15:20 Треки • 19:00 Наша Файта</div>
                         </div>
                         <div class="p-2.5 rounded-xl bg-white/10">
-                          <div class="font-bold text-emerald-300">П'ятниця • 5 секцій + Project Arena + Бограч</div>
+                          <div class="font-bold text-emerald-300">П’ятниця • 5 секцій + Project Arena + Бограч</div>
                           <div class="text-white/80">09:30 Секція ${esc(L.sectionShort[u.section])} • 17:00 Bograch Night</div>
                         </div>
                         <div class="p-2.5 rounded-xl bg-white/10">
@@ -862,7 +862,7 @@
                   Партнери (${db.partners.length})
                 </button>
                 <button onclick="activeAdminTab='feedback'; renderCabinet()" class="px-4 py-2 rounded-full text-xs font-bold transition ${activeAdminTab === 'feedback' ? 'burgundy-gradient text-white' : 'bg-granum-sand text-granum-burgundy hover:bg-granum-border'}">
-                  Анкети & Дебати (${db.feedback.length})
+                  Анкетування та відгуки (${db.feedback.length})
                 </button>
               </div>
               <div class="flex items-center gap-2">

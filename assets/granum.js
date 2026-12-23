@@ -105,7 +105,7 @@ function ensureModalsExist() {
       <form id="unifiedRegForm" onsubmit="handleRegistrationSubmit(event)" class="mt-4 space-y-3.5 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold text-[#500E1E] mb-1">Прізвище та ім'я *</label>
+            <label class="block font-bold text-[#500E1E] mb-1">Прізвище та ім’я *</label>
             <input id="regName" type="text" required placeholder="Олександр Коваль" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E1D6C2] focus:outline-none focus:border-[#064E3B]">
           </div>
           <div>
@@ -138,7 +138,7 @@ function ensureModalsExist() {
             </select>
           </div>
           <div>
-            <label class="block font-bold text-[#500E1E] mb-1">Секція Дня 2 (П'ятниця) *</label>
+            <label class="block font-bold text-[#500E1E] mb-1">Секція Дня 2 (П’ятниця) *</label>
             <select id="regSection" class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#E1D6C2] font-semibold">
               <option value="bios-vitae">1. BIOS / VITAE (Природничо-медична)</option>
               <option value="quantum-code">2. QUANTUM / CODE (Фізмат, ІТ та інженерія)</option>
@@ -224,7 +224,7 @@ function ensureModalsExist() {
           </div>
           <div>
             <label class="block font-bold text-[#500E1E] mb-1">Контактна особа *</label>
-            <input id="partnerContact" type="text" required placeholder="Прізвище та ім'я" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E1D6C2]">
+            <input id="partnerContact" type="text" required placeholder="Прізвище та ім’я" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E1D6C2]">
           </div>
         </div>
 
@@ -309,8 +309,8 @@ function ensureModalsExist() {
       <form id="unifiedFeedbackForm" onsubmit="handleFeedbackSubmit(event)" class="mt-4 space-y-3.5 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold text-[#500E1E] mb-1">Ваше ім'я *</label>
-            <input id="fbName" type="text" required placeholder="Ім'я або псевдонім" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E1D6C2]">
+            <label class="block font-bold text-[#500E1E] mb-1">Ваше ім’я *</label>
+            <input id="fbName" type="text" required placeholder="Ім’я або псевдонім" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E1D6C2]">
           </div>
           <div>
             <label class="block font-bold text-[#500E1E] mb-1">Email (опційно)</label>
